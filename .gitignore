@@ -1,0 +1,30 @@
+# Local tools and dependencies
+.tools/
+node_modules/
+.tirion/
+.agents/
+.omega/
+
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+.netrc
+.secrets/
+secrets/
+credentials/
+credentials
+credentials.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Temporary files only; keep sanitized evidence and run logs visible
+.tmp/
+tmp/
+*.tmp
+*.temp
+*.swp
+*~
