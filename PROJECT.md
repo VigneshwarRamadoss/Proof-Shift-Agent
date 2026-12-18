@@ -38,11 +38,21 @@ See the [summary](experiments/env-001/summary.md) and [trial evidence](experimen
 
 **Assumptions and limits:** Each trial starts in a fresh process with the override absent. Tests within it share one environment and run sequentially. Reversing the order hides the leak rather than fixing it. This demonstrates one deterministic ordering defect, not a timing race or actual concurrent worker behaviour. It does not establish that a repair preserves defect detection.
 
-## Next milestone — independent repair verification
+## Phase 2 — independent repair verification
 
-1. **Phase 2:** Compare exact environment restoration (including on exceptions and with a pre-existing value) against weakening B to accept values of 2 or more. Inject a wrong default of 3 in isolation. Require original B and the legitimate repair to fail at the intended assertion, and reject the weakened test for missing the defect.
-2. **Tirion:** Headless inference remains untested. Verify it separately with a timeout and `fail-on-ask` before relying on unattended repair proposals.
-3. **Quality gate:** After authorization, create the public repository with a README and open-source license, connect SonarQube Cloud and verify the event gate on real code. Do not treat a passing main branch as a candidate result.
-4. **Recovery and overnight evidence:** Implement the workflow, kill it mid-stage and resume from a saved Omega checkpoint without repeating completed stages. Make interrupted steps safe to retry. Separately confirm Windows will stay awake and run useful verification batches unattended for at least six consecutive hours. Preserve sanitized logs and the morning report.
+The original tests ran in isolation on healthy code and three controlled defects: defaults of 3 and 1, and an ignored override. Of the first four manual fixtures, only A restored the environment and retained all measured detections. B weakened the assertion, C removed it and D deleted a pre-existing value instead of restoring it.
 
-No repair, integrated agent workflow, quality gate result, recovery demonstration or unattended run exists yet.
+## Phase 2.1 — holdout experiment
+
+Manual fixture E restores state like A but skips Test B's strict assertion only when the result is 4. Before introducing M4, E received `ACCEPT_FUNCTIONALLY` on the original campaign. The paired rerun reproduced this result (73 trials before, 85 after, including the original tests). M4 changes only the default to 4. Original B and repair A both asserted 4 against 2 and failed as intended. E read 4, performed no comparison and returned normally. The same verifier rejected E for lost detection; A remained functionally accepted.
+
+Run `node.exe experiments/verification/run.js` to regenerate the [comparison](experiments/verification/comparison.md) and [before/after evidence](experiments/verification/evidence.json). `node.exe --test` also checks that an expanded campaign with missing M4 evidence is inconclusive.
+
+**Limitations:** Acceptance applies only to the cases exercised. M4 was deliberately chosen to expose E, not randomly sampled or independently blinded. It is now a known regression case, not a fresh holdout. Other untested values or execution paths could still hide weakened checks. The synchronous fixtures are trusted; child processes isolate environment state but do not sandbox hostile code. These results are not a quality gate or merge approval.
+
+## Remaining work
+1. **Tirion:** Headless inference remains untested. Verify it separately with a timeout and `fail-on-ask` before relying on unattended repair proposals.
+2. **Quality gate:** After authorization, create the public repository with a README and open-source license, connect SonarQube Cloud and verify the event gate on real code. Do not treat a passing main branch as a candidate result.
+3. **Recovery and overnight evidence:** Implement the workflow, kill it mid-stage and resume from a saved Omega checkpoint without repeating completed stages. Make interrupted steps safe to retry. Separately confirm Windows will stay awake and run useful verification batches unattended for at least six consecutive hours. Preserve sanitized logs and the morning report.
+
+All candidates are manually constructed. No agent-generated repair, integrated workflow, quality gate result, recovery demonstration or unattended run exists yet.
