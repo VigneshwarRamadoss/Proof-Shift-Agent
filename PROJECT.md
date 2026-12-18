@@ -28,11 +28,21 @@ node.exe --version
 npm.cmd --version
 ```
 
-## Blockers and next steps
+**Omega smoke test:** One tool-free request through Omega 1.5.0 to `gemini-3.1-flash-lite` returned `PROOFSHIFT_READY`. This verified one model call, not unattended orchestration or future quota availability.
 
-1. **Model access:** A Gemini key was detected, but its validity, authorization and billing tier are unverified. No local model server was detected on the ports checked. Confirm a free or explicitly approved route before one tool-free Omega request. Separately test Tirion headless mode with a timeout and `fail-on-ask`. Neither inference test has run.
-2. **First experiment:** Build an independent [environment leak reproduction](https://github.com/SorraTheOrc/SorraAgents/commit/01912f12d503547eeb735d06344bfa681df9d9c8). A sets the worker limit to 3; B expects the default 2. Run each order in a fresh process, sharing state within the pair. Only A before B should fail. Compare exact restoration, including on exceptions, with weakening B to accept values of 2 or more. Inject a wrong default of 3 in isolation: original B and the real repair must fail at the intended assertion; the weakened B must be rejected for missing it.
+## Phase 1 complete — ENV-001
+
+The [historical environment leak](https://github.com/SorraTheOrc/SorraAgents/commit/01912f12d503547eeb735d06344bfa681df9d9c8) inspired an independent reproduction. **80/80 outcomes matched expectations: 60 passes, 20 intended failures, zero unexpected errors.** A alone, B alone and B then A each passed 20 times. In all 20 A then B trials, A left `PROOFSHIFT_MAX_WORKERS` set to `3`, so B's strict assertion received 3 instead of 2.
+
+See the [summary](experiments/env-001/summary.md) and [trial evidence](experiments/env-001/evidence.json). `node.exe --test` checks the result validator. `node.exe experiments/env-001/run.js` reruns all 80 trials and replaces both evidence files.
+
+**Assumptions and limits:** Each trial starts in a fresh process with the override absent. Tests within it share one environment and run sequentially. Reversing the order hides the leak rather than fixing it. This demonstrates one deterministic ordering defect, not a timing race or actual concurrent worker behaviour. It does not establish that a repair preserves defect detection.
+
+## Next milestone — independent repair verification
+
+1. **Phase 2:** Compare exact environment restoration (including on exceptions and with a pre-existing value) against weakening B to accept values of 2 or more. Inject a wrong default of 3 in isolation. Require original B and the legitimate repair to fail at the intended assertion, and reject the weakened test for missing the defect.
+2. **Tirion:** Headless inference remains untested. Verify it separately with a timeout and `fail-on-ask` before relying on unattended repair proposals.
 3. **Quality gate:** After authorization, create the public repository with a README and open-source license, connect SonarQube Cloud and verify the event gate on real code. Do not treat a passing main branch as a candidate result.
 4. **Recovery and overnight evidence:** Implement the workflow, kill it mid-stage and resume from a saved Omega checkpoint without repeating completed stages. Make interrupted steps safe to retry. Separately confirm Windows will stay awake and run useful verification batches unattended for at least six consecutive hours. Preserve sanitized logs and the morning report.
 
-Only setup and module loading are verified. No application workflow, repair, quality gate result, recovery demonstration or unattended run exists yet.
+No repair, integrated agent workflow, quality gate result, recovery demonstration or unattended run exists yet.
