@@ -72,10 +72,18 @@ Omega passes a summary of all 80 recorded trials to the investigator. Its diagno
 
 `runs/repair-<mode>-<timestamp>.json` records the mode, timing, step status, diagnosis, validated patch and trial evidence when available. Unsupported patches are rejected before execution. Missing evidence or failed providers are inconclusive. Only functional acceptance exits zero. No result authorizes a merge.
 
-**Offline result:** [Mock report](runs/repair-mock-2026-12-18T22-02-47.613Z.json): 10 original and 15 candidate trials; all four detections retained. The patch response was hand-written for testing. No live repair inference has been performed.
+**Offline result:** [Mock report](runs/repair-mock-2026-12-18T22-02-47.613Z.json): 10 original and 15 candidate trials; all four detections retained. The patch response was hand-written for testing. It is not the live run below.
+
+## Phase 3C — live ENV-001 repair
+
+The [live report](runs/repair-live-2026-12-19T13-48-31.644Z.json) records a successful Omega investigation and Tirion proposal on December 19, 2026, starting at 13:48:31.654 UTC. Reported duration: 10.779 seconds. The Gemini 3.1 Flash-Lite investigator identified A as the source of the leaked override and B as the failing test (expected 2, observed 3). The accepted replacement saves the previous value and uses `finally` to restore it or delete the override if originally absent. Neither assertion changed.
+
+The verifier returned `ACCEPT_FUNCTIONALLY` across 10 original and 15 candidate trials. B detected M1, M2 and M4; A detected M3. The candidate restored state on both normal and exceptional exits. Offline review validated the Phase 1 input, response and candidate hashes, recomputed the verdict and reproduced all 25 traces and exit codes in fresh processes without contacting either provider.
+
+This validates the recorded behaviour, not independent provider provenance or billing. The report does not establish the Tirion model, token usage or cost of this repair. The fixed allowlist and four known defects cover only ENV-001. No merge or SonarQube approval is implied.
 
 ## Remaining work
 1. **Quality gate:** After authorization, create the public repository with a README and open-source license, connect SonarQube Cloud and verify the event gate on real code. Do not treat a passing main branch as a candidate result.
 2. **Recovery and overnight evidence:** Implement the workflow, kill it mid-stage and resume from a saved Omega checkpoint without repeating completed stages. Make interrupted steps safe to retry. Separately confirm Windows will stay awake and run useful verification batches unattended for at least six consecutive hours. Preserve sanitized logs and the morning report.
 
-The live end-to-end handoff, SonarQube gate, crash recovery and unattended run remain unverified.
+The live handoff is recorded. The SonarQube gate, durable crash recovery and six-hour unattended run remain unverified.

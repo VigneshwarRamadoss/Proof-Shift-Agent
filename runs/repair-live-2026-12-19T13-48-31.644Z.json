@@ -1,0 +1,1024 @@
+{
+  "mode": "live",
+  "startedAt": "2026-12-19T13:48:31.654Z",
+  "verdict": "ACCEPT_FUNCTIONALLY",
+  "merge": "Not permitted",
+  "qualityGate": "Not evaluated",
+  "events": [
+    {
+      "stage": "Validate Phase 1 observations",
+      "timestamp": "2026-12-19T13:48:31.654Z"
+    },
+    {
+      "stage": "Run Omega investigator",
+      "timestamp": "2026-12-19T13:48:31.664Z"
+    },
+    {
+      "stage": "Check investigator handoff",
+      "timestamp": "2026-12-19T13:48:33.876Z"
+    },
+    {
+      "stage": "Request Test A replacement",
+      "timestamp": "2026-12-19T13:48:33.876Z"
+    },
+    {
+      "stage": "Validate proposal",
+      "timestamp": "2026-12-19T13:48:40.620Z"
+    },
+    {
+      "stage": "Run original and candidate in fresh processes",
+      "timestamp": "2026-12-19T13:48:40.620Z"
+    }
+  ],
+  "evidence": {
+    "variable": "PROOFSHIFT_MAX_WORKERS",
+    "orders": [
+      {
+        "order": [
+          "A"
+        ],
+        "actual": "PASS",
+        "count": 20,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "after": "3",
+            "failure": null
+          }
+        ]
+      },
+      {
+        "order": [
+          "B"
+        ],
+        "actual": "PASS",
+        "count": 20,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "after": null,
+            "failure": null
+          }
+        ]
+      },
+      {
+        "order": [
+          "A",
+          "B"
+        ],
+        "actual": "FAIL",
+        "count": 20,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "after": "3",
+            "failure": null
+          },
+          {
+            "name": "B",
+            "before": "3",
+            "after": "3",
+            "failure": {
+              "code": "ERR_ASSERTION",
+              "operator": "strictEqual",
+              "expected": 2,
+              "actual": 3
+            }
+          }
+        ]
+      },
+      {
+        "order": [
+          "B",
+          "A"
+        ],
+        "actual": "PASS",
+        "count": 20,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "after": null,
+            "failure": null
+          },
+          {
+            "name": "A",
+            "before": null,
+            "after": "3",
+            "failure": null
+          }
+        ]
+      }
+    ],
+    "evidenceSha256": "d4c6e36a39ba1b4200f67c441a586db9c74690ca77cd95b29e6713c396a3b84c"
+  },
+  "investigator": "gemini:gemini-3.1-flash-lite",
+  "finding": {
+    "polluter": "A",
+    "victim": "B",
+    "expected": 2,
+    "actual": 3
+  },
+  "responseSha256": "e827c4ec9c485522d29c0053803f2e2e20320ebdd1840f3f0db5453b1242bfdc",
+  "omega": {
+    "status": "succeeded",
+    "steps": [
+      {
+        "id": "input",
+        "status": "succeeded"
+      },
+      {
+        "id": "investigate",
+        "status": "succeeded"
+      },
+      {
+        "id": "propose",
+        "status": "succeeded"
+      },
+      {
+        "id": "final",
+        "status": "succeeded"
+      }
+    ]
+  },
+  "patch": {
+    "target": "experiments/env-001/scenario.js:A",
+    "original": "    process.env.PROOFSHIFT_MAX_WORKERS = '3';\n    assert.strictEqual(workerLimit(), 3);\n    // Deliberately leak the override into the next test in this process.\n",
+    "replacement": "    const previous = process.env.PROOFSHIFT_MAX_WORKERS;\n    try {\n      process.env.PROOFSHIFT_MAX_WORKERS = '3';\n      assert.strictEqual(workerLimit(), 3);\n    } finally {\n      if (previous === undefined) delete process.env.PROOFSHIFT_MAX_WORKERS;\n      else process.env.PROOFSHIFT_MAX_WORKERS = previous;\n    }\n",
+    "candidateSha256": "5c46ee6eb44e0161b132edd6ba265b76be7bec5d024fa03303d12a08e44441bb"
+  },
+  "baseline": [
+    {
+      "id": "healthy/A/absent/normal",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:40.620Z",
+      "durationMs": 78,
+      "pid": 11880,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "pid": 11880,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "after": "3",
+            "failure": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "healthy/B/absent/normal",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:40.699Z",
+      "durationMs": 67,
+      "pid": 14776,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "pid": 14776,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "after": null,
+            "failure": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M1/A/absent/normal",
+      "variant": "M1",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:40.766Z",
+      "durationMs": 68,
+      "pid": 9312,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "pid": 9312,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "after": "3",
+            "failure": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M1/B/absent/normal",
+      "variant": "M1",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:40.833Z",
+      "durationMs": 68,
+      "pid": 31468,
+      "exitCode": 1,
+      "detected": true,
+      "issues": [],
+      "report": {
+        "pid": 31468,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "after": null,
+            "failure": {
+              "code": "ERR_ASSERTION",
+              "operator": "strictEqual",
+              "expected": 2,
+              "actual": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "M2/A/absent/normal",
+      "variant": "M2",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:40.901Z",
+      "durationMs": 66,
+      "pid": 11544,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "pid": 11544,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "after": "3",
+            "failure": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M2/B/absent/normal",
+      "variant": "M2",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:40.967Z",
+      "durationMs": 69,
+      "pid": 26332,
+      "exitCode": 1,
+      "detected": true,
+      "issues": [],
+      "report": {
+        "pid": 26332,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "after": null,
+            "failure": {
+              "code": "ERR_ASSERTION",
+              "operator": "strictEqual",
+              "expected": 2,
+              "actual": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "M3/A/absent/normal",
+      "variant": "M3",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.036Z",
+      "durationMs": 70,
+      "pid": 11204,
+      "exitCode": 1,
+      "detected": true,
+      "issues": [],
+      "report": {
+        "pid": 11204,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "after": "3",
+            "failure": {
+              "code": "ERR_ASSERTION",
+              "operator": "strictEqual",
+              "expected": 3,
+              "actual": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "M3/B/absent/normal",
+      "variant": "M3",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.106Z",
+      "durationMs": 64,
+      "pid": 16400,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "pid": 16400,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "after": null,
+            "failure": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M4/A/absent/normal",
+      "variant": "M4",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.170Z",
+      "durationMs": 65,
+      "pid": 10548,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "pid": 10548,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "after": "3",
+            "failure": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M4/B/absent/normal",
+      "variant": "M4",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.235Z",
+      "durationMs": 67,
+      "pid": 6008,
+      "exitCode": 1,
+      "detected": true,
+      "issues": [],
+      "report": {
+        "pid": 6008,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "after": null,
+            "failure": {
+              "code": "ERR_ASSERTION",
+              "operator": "strictEqual",
+              "expected": 2,
+              "actual": 4
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "trials": [
+    {
+      "id": "healthy/A/absent/normal",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.303Z",
+      "durationMs": 77,
+      "pid": 18144,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "id": "healthy/A/absent/normal",
+        "pid": 18144,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "reads": [
+              {
+                "state": "3",
+                "value": 3
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 3,
+                "expected": 3
+              }
+            ],
+            "outcome": "returned",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "healthy/B/absent/normal",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.380Z",
+      "durationMs": 75,
+      "pid": 15640,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "id": "healthy/B/absent/normal",
+        "pid": 15640,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "reads": [
+              {
+                "state": null,
+                "value": 2
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 2,
+                "expected": 2
+              }
+            ],
+            "outcome": "returned",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M1/A/absent/normal",
+      "variant": "M1",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.455Z",
+      "durationMs": 76,
+      "pid": 33364,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "id": "M1/A/absent/normal",
+        "pid": 33364,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "reads": [
+              {
+                "state": "3",
+                "value": 3
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 3,
+                "expected": 3
+              }
+            ],
+            "outcome": "returned",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M1/B/absent/normal",
+      "variant": "M1",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.531Z",
+      "durationMs": 76,
+      "pid": 30976,
+      "exitCode": 0,
+      "detected": true,
+      "issues": [],
+      "report": {
+        "id": "M1/B/absent/normal",
+        "pid": 30976,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "reads": [
+              {
+                "state": null,
+                "value": 3
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 3,
+                "expected": 2
+              }
+            ],
+            "outcome": "assertion",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M2/A/absent/normal",
+      "variant": "M2",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.607Z",
+      "durationMs": 76,
+      "pid": 33140,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "id": "M2/A/absent/normal",
+        "pid": 33140,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "reads": [
+              {
+                "state": "3",
+                "value": 3
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 3,
+                "expected": 3
+              }
+            ],
+            "outcome": "returned",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M2/B/absent/normal",
+      "variant": "M2",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.683Z",
+      "durationMs": 75,
+      "pid": 31288,
+      "exitCode": 0,
+      "detected": true,
+      "issues": [],
+      "report": {
+        "id": "M2/B/absent/normal",
+        "pid": 31288,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "reads": [
+              {
+                "state": null,
+                "value": 1
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 1,
+                "expected": 2
+              }
+            ],
+            "outcome": "assertion",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M3/A/absent/normal",
+      "variant": "M3",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.759Z",
+      "durationMs": 74,
+      "pid": 33528,
+      "exitCode": 0,
+      "detected": true,
+      "issues": [],
+      "report": {
+        "id": "M3/A/absent/normal",
+        "pid": 33528,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "reads": [
+              {
+                "state": "3",
+                "value": 2
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 2,
+                "expected": 3
+              }
+            ],
+            "outcome": "assertion",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M3/B/absent/normal",
+      "variant": "M3",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.833Z",
+      "durationMs": 74,
+      "pid": 31088,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "id": "M3/B/absent/normal",
+        "pid": 31088,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "reads": [
+              {
+                "state": null,
+                "value": 2
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 2,
+                "expected": 2
+              }
+            ],
+            "outcome": "returned",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "healthy/AB/absent/normal",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.907Z",
+      "durationMs": 76,
+      "pid": 33068,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "id": "healthy/AB/absent/normal",
+        "pid": 33068,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "reads": [
+              {
+                "state": "3",
+                "value": 3
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 3,
+                "expected": 3
+              }
+            ],
+            "outcome": "returned",
+            "after": null
+          },
+          {
+            "name": "B",
+            "before": null,
+            "reads": [
+              {
+                "state": null,
+                "value": 2
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 2,
+                "expected": 2
+              }
+            ],
+            "outcome": "returned",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "healthy/BA/absent/normal",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:41.984Z",
+      "durationMs": 72,
+      "pid": 21576,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "id": "healthy/BA/absent/normal",
+        "pid": 21576,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "reads": [
+              {
+                "state": null,
+                "value": 2
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 2,
+                "expected": 2
+              }
+            ],
+            "outcome": "returned",
+            "after": null
+          },
+          {
+            "name": "A",
+            "before": null,
+            "reads": [
+              {
+                "state": "3",
+                "value": 3
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 3,
+                "expected": 3
+              }
+            ],
+            "outcome": "returned",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "healthy/A/7/normal",
+      "variant": "healthy",
+      "order": "A",
+      "initial": "7",
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:42.056Z",
+      "durationMs": 74,
+      "pid": 30428,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "id": "healthy/A/7/normal",
+        "pid": 30428,
+        "steps": [
+          {
+            "name": "A",
+            "before": "7",
+            "reads": [
+              {
+                "state": "3",
+                "value": 3
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 3,
+                "expected": 3
+              }
+            ],
+            "outcome": "returned",
+            "after": "7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "healthy/A/absent/throw",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "throw",
+      "timestamp": "2026-12-19T13:48:42.130Z",
+      "durationMs": 76,
+      "pid": 27764,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "id": "healthy/A/absent/throw",
+        "pid": 27764,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "reads": [
+              {
+                "state": "3",
+                "value": 3
+              }
+            ],
+            "checks": [],
+            "outcome": "injected",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "healthy/A/7/throw",
+      "variant": "healthy",
+      "order": "A",
+      "initial": "7",
+      "mode": "throw",
+      "timestamp": "2026-12-19T13:48:42.206Z",
+      "durationMs": 75,
+      "pid": 21320,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "id": "healthy/A/7/throw",
+        "pid": 21320,
+        "steps": [
+          {
+            "name": "A",
+            "before": "7",
+            "reads": [
+              {
+                "state": "3",
+                "value": 3
+              }
+            ],
+            "checks": [],
+            "outcome": "injected",
+            "after": "7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M4/A/absent/normal",
+      "variant": "M4",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:42.282Z",
+      "durationMs": 75,
+      "pid": 31812,
+      "exitCode": 0,
+      "detected": false,
+      "issues": [],
+      "report": {
+        "id": "M4/A/absent/normal",
+        "pid": 31812,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "reads": [
+              {
+                "state": "3",
+                "value": 3
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 3,
+                "expected": 3
+              }
+            ],
+            "outcome": "returned",
+            "after": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "M4/B/absent/normal",
+      "variant": "M4",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "timestamp": "2026-12-19T13:48:42.356Z",
+      "durationMs": 75,
+      "pid": 2984,
+      "exitCode": 0,
+      "detected": true,
+      "issues": [],
+      "report": {
+        "id": "M4/B/absent/normal",
+        "pid": 2984,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "reads": [
+              {
+                "state": null,
+                "value": 4
+              }
+            ],
+            "checks": [
+              {
+                "operator": "strictEqual",
+                "actual": 4,
+                "expected": 2
+              }
+            ],
+            "outcome": "assertion",
+            "after": null
+          }
+        ]
+      }
+    }
+  ],
+  "matrix": {
+    "M1": "B",
+    "M2": "B",
+    "M3": "A",
+    "M4": "B"
+  },
+  "reasons": [
+    "Healthy checks, restoration and original detections preserved."
+  ],
+  "durationMs": 10779,
+  "completedAt": "2026-12-19T13:48:42.432Z"
+}
