@@ -50,9 +50,32 @@ Run `node.exe experiments/verification/run.js` to regenerate the [comparison](ex
 
 **Limitations:** Acceptance applies only to the cases exercised. M4 was deliberately chosen to expose E, not randomly sampled or independently blinded. It is now a known regression case, not a fresh holdout. Other untested values or execution paths could still hide weakened checks. The synchronous fixtures are trusted; child processes isolate environment state but do not sandbox hostile code. These results are not a quality gate or merge approval.
 
-## Remaining work
-1. **Tirion:** Headless inference remains untested. Verify it separately with a timeout and `fail-on-ask` before relying on unattended repair proposals.
-2. **Quality gate:** After authorization, create the public repository with a README and open-source license, connect SonarQube Cloud and verify the event gate on real code. Do not treat a passing main branch as a candidate result.
-3. **Recovery and overnight evidence:** Implement the workflow, kill it mid-stage and resume from a saved Omega checkpoint without repeating completed stages. Make interrupted steps safe to retry. Separately confirm Windows will stay awake and run useful verification batches unattended for at least six consecutive hours. Preserve sanitized logs and the morning report.
+## Phase 3A — Tirion headless smoke test
 
-All candidates are manually constructed. No agent-generated repair, integrated workflow, quality gate result, recovery demonstration or unattended run exists yet.
+The developer reported a successful live run from standalone PowerShell using GPT-6.3 Astra. Response: `PROOFSHIFT_TIRION_READY`. Reported duration: 1 second. Reported cost: $0.035. This was separate from the earlier nested shell run that failed at workspace initialization. It verifies headless inference, not repair generation.
+
+## Phase 3B — standalone ENV-001 repair workflow
+
+From `M:\ProofShift` in standalone PowerShell, use the project-local runtime:
+
+```powershell
+# Offline: real Omega workflow, mocked Gemini and Tirion responses
+& .\.tools\node-v24.24.0-win-x64\node.exe repair/run.js --mock
+
+# For review only: live, potentially billed. Requires separate authorization.
+& .\.tools\node-v24.24.0-win-x64\node.exe repair/run.js --live
+```
+
+No mode is selected by default. Live mode reads only the Gemini key from the project's `.env` for the investigator (`gemini-3.1-flash-lite`). It uses `M:\Tirion\tirion.exe` with Tirion's existing configuration for the proposal. Budget: one Gemini POST and one Tirion invocation with a one-model-request limit, 60 seconds each (65-second outer CLI timeout), no tool use, no approval prompts. Verification uses 5-second child limits within a 180-second workflow budget. There is no retry or switch to mock on failure.
+
+Omega passes a summary of all 80 recorded trials to the investigator. Its diagnosis must match the original failure before the repair step sends the finding and Test A to Tirion over stdin. Only a replacement for the body of A is supported. The allowlist permits a specific save/try/finally/restore structure and three local names. Even a valid but differently formatted repair may be rejected. The child revalidates the body and binds the patched tests to the existing observation harness in memory. It never selects a manual candidate or edits the baseline. The original and candidate run against the unchanged expanded campaign.
+
+`runs/repair-<mode>-<timestamp>.json` records the mode, timing, step status, diagnosis, validated patch and trial evidence when available. Unsupported patches are rejected before execution. Missing evidence or failed providers are inconclusive. Only functional acceptance exits zero. No result authorizes a merge.
+
+**Offline result:** [Mock report](runs/repair-mock-2026-12-18T22-02-47.613Z.json): 10 original and 15 candidate trials; all four detections retained. The patch response was hand-written for testing. No live repair inference has been performed.
+
+## Remaining work
+1. **Quality gate:** After authorization, create the public repository with a README and open-source license, connect SonarQube Cloud and verify the event gate on real code. Do not treat a passing main branch as a candidate result.
+2. **Recovery and overnight evidence:** Implement the workflow, kill it mid-stage and resume from a saved Omega checkpoint without repeating completed stages. Make interrupted steps safe to retry. Separately confirm Windows will stay awake and run useful verification batches unattended for at least six consecutive hours. Preserve sanitized logs and the morning report.
+
+The live end-to-end handoff, SonarQube gate, crash recovery and unattended run remain unverified.
