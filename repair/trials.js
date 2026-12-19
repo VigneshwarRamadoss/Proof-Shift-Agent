@@ -7,7 +7,7 @@ import { after, evaluate, inspect } from '../experiments/verification/verify.js'
 import { hash, pinned } from './patch.js';
 
 export function reproduction() {
-  const raw = pinned('evidence.json', '2f40601ec6e1b06178ea9611b48f3f71a8031bec');
+  const raw = pinned('evidence.json');
   const { trials, variable } = JSON.parse(raw);
   const orders = scenarios.map(scenario => {
     const group = trials.filter(t => t.scenario === scenario.name);

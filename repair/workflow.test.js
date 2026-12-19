@@ -1,9 +1,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mockPatch, offline } from './mock.js';
-import { instrument, validatePatch } from './patch.js';
+import { instrument, pinned, validatePatch, verifyBaseline } from './patch.js';
 import { investigator, model, tirion } from './providers.js';
 import { runRepair } from './workflow.js';
+
+for (const file of ['scenario.js', 'evidence.json']) {
+  test(`${file}: accept reviewed LF and CRLF inputs but reject content changes`, () => {
+    const reviewed = pinned(file);
+    assert.ok(reviewed.includes('\n') && !reviewed.includes('\r'));
+    assert.equal(verifyBaseline(file, reviewed), reviewed);
+    assert.equal(verifyBaseline(file, reviewed.replaceAll('\n', '\r\n')), reviewed);
+    assert.throws(() => verifyBaseline(file, reviewed.replace('3', '4')), /Baseline changed/);
+    assert.throws(() => verifyBaseline(file, reviewed.trimEnd()), /Baseline changed/);
+  });
+}
 
 test('Omega hands the measured failure to the worker and checks its actual edit against M1–M4', async () => {
   let calls = 0;

@@ -3,15 +3,24 @@ import { readFileSync } from 'node:fs';
 
 export const hash = text => createHash('sha256').update(text).digest('hex');
 
-// Only the reviewed ENV-001 inputs may enter the workflow. Normalize Git's Windows checkout.
-export function pinned(file, blob) {
-  const text = readFileSync(new URL(`../experiments/env-001/${file}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
-  const actual = createHash('sha1').update(`blob ${Buffer.byteLength(text)}\0`).update(text).digest('hex');
-  if (actual !== blob) throw new Error('Baseline changed');
+// Fixed SHA-256 of LF-normalized ENV-001 content from ec24589ecfb28c907af1c104faf8517acbda1f17.
+const baselineHashes = Object.freeze({
+  'scenario.js': '1a0112b8a2ad17fb59d062293dc0a526f1602bebafa75ad7d1d90dda9d92748b',
+  'evidence.json': 'd4c6e36a39ba1b4200f67c441a586db9c74690ca77cd95b29e6713c396a3b84c',
+});
+
+export function verifyBaseline(file, input) {
+  const text = input.replaceAll('\r\n', '\n');
+  if (hash(text) !== baselineHashes[file]) throw new Error('Baseline changed');
   return text;
 }
 
-const source = pinned('scenario.js', '8857bc61e6baf2f0da824a081874055effcc9448');
+export function pinned(file) {
+  const path = new URL(`../experiments/env-001/${file}`, import.meta.url);
+  return verifyBaseline(file, readFileSync(path, 'utf8'));
+}
+
+const source = pinned('scenario.js');
 const start = source.indexOf('  A() {\n') + '  A() {\n'.length;
 const end = source.indexOf('  },\n  B()');
 export const original = source.slice(start, end);

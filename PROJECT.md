@@ -82,6 +82,14 @@ The verifier returned `ACCEPT_FUNCTIONALLY` across 10 original and 15 candidate 
 
 This validates the recorded behaviour, not independent provider provenance or billing. The report does not establish the Tirion model, token usage or cost of this repair. The fixed allowlist and four known defects cover only ENV-001. No merge or SonarQube approval is implied.
 
+## Security remediation — ENV-001 baseline integrity
+
+SonarQube reported a high-severity weak-hashing issue at `repair/patch.js:9`. The verifier reconstructed Git's SHA-1 blob IDs to check trusted inputs. SHA-1's collision resistance is inadequate for that integrity check.
+
+`repair/patch.js` now checks the SHA-256 of the UTF-8 file contents after normalizing CRLF to LF. Both expected digests were calculated once from `scenario.js` and `evidence.json` at reviewed Phase 1 commit `ec24589ecfb28c907af1c104faf8517acbda1f17`, not from the working tree. The scenario loader and `repair/trials.js` use the same fixed pins. A mismatch stops processing; the workflow never regenerates the pins.
+
+The full offline suite passed **15/15** on Node.js 24.24.0 (13.568 seconds, no skips). Two new regression tests cover both files: LF and CRLF versions pass, while changed content and missing trailing newlines fail. Both pins also matched the reviewed Git objects. Historical experiments and run reports were unchanged. No issue was suppressed or quality gate changed. SonarQube confirmation requires a new analysis.
+
 ## Remaining work
 1. **Quality gate:** After authorization, create the public repository with a README and open-source license, connect SonarQube Cloud and verify the event gate on real code. Do not treat a passing main branch as a candidate result.
 2. **Recovery and overnight evidence:** Implement the workflow, kill it mid-stage and resume from a saved Omega checkpoint without repeating completed stages. Make interrupted steps safe to retry. Separately confirm Windows will stay awake and run useful verification batches unattended for at least six consecutive hours. Preserve sanitized logs and the morning report.
