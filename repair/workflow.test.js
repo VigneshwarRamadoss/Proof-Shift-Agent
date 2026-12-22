@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mockPatch, offline } from './mock.js';
 import { instrument, pinned, validatePatch, verifyBaseline } from './patch.js';
-import { investigator, model, tirion } from './providers.js';
+import { investigator, model, tirion, TirionSubprocessError } from './providers.js';
 import { runRepair } from './workflow.js';
 
 for (const file of ['scenario.js', 'evidence.json']) {
@@ -97,4 +97,64 @@ test('Tirion uses fixed arguments and stdin, with no shell or interactive approv
   assert.equal(output, mockPatch);
   assert.throws(() => tirion(prompt, () => ({ status: 1, stdout: mockPatch })));
   assert.throws(() => tirion(prompt, () => ({ error: { code: 'ETIMEDOUT' } })));
+});
+
+test('Tirion classifies subprocess failures with allowlisted metadata and no raw diagnostics', () => {
+  const secret = 'sk-secret-token-value';
+  const privatePath = 'C:\\Users\\example\\private\\config.toml';
+  const cases = [
+    ['SPAWN_FAILED', { error: { code: 'ENOENT', message: `${secret} ${privatePath}` }, stderr: secret }, null, null, false, true],
+    ['PERMISSION_DENIED', { error: { code: 'EACCES', message: secret } }, null, null, false, false],
+    ['PERMISSION_DENIED', { status: 1, stderr: `Access is denied. (os error 5) ${secret} ${privatePath}` }, 1, null, false, true],
+    ['TIMEOUT', { error: { code: 'ETIMEDOUT', message: secret }, signal: 'SIGTERM' }, null, 'SIGTERM', false, false],
+    ['OUTPUT_LIMIT', { error: { code: 'ENOBUFS', message: secret }, stdout: 'partial' }, null, null, true, false],
+    ['TERMINATED', { signal: 'SIGKILL', stdout: '' }, null, 'SIGKILL', false, false],
+    ['NONZERO_EXIT', { status: 2, stdout: secret, stderr: `${secret} ${privatePath}` }, 2, null, true, true],
+    ['EMPTY_OUTPUT', { status: 0, stdout: '   \n', stderr: '' }, 0, null, true, false],
+    ['UNKNOWN_FAILURE', { status: null, signal: 'not-a-signal' }, null, null, false, false],
+  ];
+  for (const [category, result, exitCode, signal, stdoutPresent, stderrPresent] of cases) {
+    let caught;
+    assert.throws(() => tirion('input', () => result), error => {
+      caught = error;
+      return error instanceof TirionSubprocessError;
+    });
+    const { durationMs, ...metadata } = caught.diagnostic;
+    assert.deepEqual(metadata, {
+      stage: 'propose',
+      provider: 'tirion',
+      failureCategory: category,
+      exitCode,
+      signal,
+      stdoutPresent,
+      stderrPresent,
+      requestOutcome: 'UNKNOWN',
+      automaticRetry: false,
+    });
+    assert.ok(Number.isInteger(durationMs) && durationMs >= 0);
+    const serialized = JSON.stringify(caught.diagnostic);
+    assert.ok(!serialized.includes(secret));
+    assert.ok(!serialized.includes(privatePath));
+  }
+});
+
+test('workflow records sanitized Tirion diagnostic metadata without retrying', async () => {
+  const secret = 'sk-workflow-secret';
+  let calls = 0;
+  const report = await runRepair({ ...offline(), propose(prompt) {
+    calls++;
+    return tirion(prompt, () => ({ status: 1, stdout: secret, stderr: `Access is denied. (os error 5) ${secret}` }));
+  } });
+  assert.equal(calls, 1);
+  assert.equal(report.verdict, 'INCONCLUSIVE');
+  assert.equal(report.diagnostic.stage, 'propose');
+  assert.equal(report.diagnostic.provider, 'tirion');
+  assert.equal(report.diagnostic.failureCategory, 'PERMISSION_DENIED');
+  assert.equal(report.diagnostic.exitCode, 1);
+  assert.equal(report.diagnostic.signal, null);
+  assert.equal(report.diagnostic.stdoutPresent, true);
+  assert.equal(report.diagnostic.stderrPresent, true);
+  assert.equal(report.diagnostic.requestOutcome, 'UNKNOWN');
+  assert.equal(report.diagnostic.automaticRetry, false);
+  assert.ok(!JSON.stringify(report).includes(secret));
 });

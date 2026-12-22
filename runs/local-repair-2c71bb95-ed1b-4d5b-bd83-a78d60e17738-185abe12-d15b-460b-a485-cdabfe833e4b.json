@@ -1,0 +1,158 @@
+{
+  "mode": "live",
+  "runId": "2c71bb95-ed1b-4d5b-bd83-a78d60e17738",
+  "resume": false,
+  "startedAt": "2026-12-22T07:16:41.093Z",
+  "verdict": "INCONCLUSIVE",
+  "merge": "Not permitted",
+  "qualityGate": "Not evaluated",
+  "events": [
+    {
+      "stage": "Validate Phase 1 observations",
+      "timestamp": "2026-12-22T07:16:41.101Z"
+    },
+    {
+      "stage": "Initialize recovery",
+      "timestamp": "2026-12-22T07:16:41.119Z"
+    },
+    {
+      "stage": "Run Omega investigator",
+      "timestamp": "2026-12-22T07:16:41.133Z"
+    },
+    {
+      "stage": "Check investigator handoff",
+      "timestamp": "2026-12-22T07:16:55.010Z"
+    },
+    {
+      "stage": "Request Test A replacement",
+      "timestamp": "2026-12-22T07:16:55.010Z"
+    }
+  ],
+  "evidence": {
+    "variable": "PROOFSHIFT_MAX_WORKERS",
+    "orders": [
+      {
+        "order": [
+          "A"
+        ],
+        "actual": "PASS",
+        "count": 20,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "after": "3",
+            "failure": null
+          }
+        ]
+      },
+      {
+        "order": [
+          "B"
+        ],
+        "actual": "PASS",
+        "count": 20,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "after": null,
+            "failure": null
+          }
+        ]
+      },
+      {
+        "order": [
+          "A",
+          "B"
+        ],
+        "actual": "FAIL",
+        "count": 20,
+        "steps": [
+          {
+            "name": "A",
+            "before": null,
+            "after": "3",
+            "failure": null
+          },
+          {
+            "name": "B",
+            "before": "3",
+            "after": "3",
+            "failure": {
+              "code": "ERR_ASSERTION",
+              "operator": "strictEqual",
+              "expected": 2,
+              "actual": 3
+            }
+          }
+        ]
+      },
+      {
+        "order": [
+          "B",
+          "A"
+        ],
+        "actual": "PASS",
+        "count": 20,
+        "steps": [
+          {
+            "name": "B",
+            "before": null,
+            "after": null,
+            "failure": null
+          },
+          {
+            "name": "A",
+            "before": null,
+            "after": "3",
+            "failure": null
+          }
+        ]
+      }
+    ],
+    "evidenceSha256": "d4c6e36a39ba1b4200f67c441a586db9c74690ca77cd95b29e6713c396a3b84c"
+  },
+  "investigator": "ollama-local-qwen3-4b",
+  "finding": {
+    "polluter": "A",
+    "victim": "B",
+    "expected": 2,
+    "actual": 3
+  },
+  "omega": {
+    "status": "failed",
+    "steps": [
+      {
+        "id": "input",
+        "status": "succeeded"
+      },
+      {
+        "id": "investigate",
+        "status": "succeeded"
+      },
+      {
+        "id": "propose",
+        "status": "failed"
+      }
+    ]
+  },
+  "diagnostic": {
+    "stage": "propose",
+    "provider": "tirion",
+    "failureCategory": "TIMEOUT",
+    "exitCode": null,
+    "signal": "SIGTERM",
+    "durationMs": 65067,
+    "stdoutPresent": false,
+    "stderrPresent": true,
+    "requestOutcome": "UNKNOWN",
+    "automaticRetry": false
+  },
+  "reasons": [
+    "Could not complete: Request Test A replacement"
+  ],
+  "durationMs": 79006,
+  "completedAt": "2026-12-22T07:18:00.099Z",
+  "formatEvidence": null
+}

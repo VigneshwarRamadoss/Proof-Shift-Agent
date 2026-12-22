@@ -1,0 +1,441 @@
+{
+  "startedAt": "2026-12-21T13:32:46.390Z",
+  "endedAt": "2026-12-21T13:33:58.880Z",
+  "node": "v24.24.0",
+  "mode": "offline mock",
+  "cases": [
+    {
+      "boundary": "control",
+      "execution": {
+        "pid": 37932,
+        "code": 0,
+        "signal": null,
+        "events": [
+          "checkpoint:input",
+          "call:investigate",
+          "saved:investigate",
+          "checkpoint:investigate",
+          "call:propose",
+          "saved:propose",
+          "checkpoint:propose",
+          "checkpoint:final",
+          "verified:healthy/A/absent/normal",
+          "verified:healthy/B/absent/normal",
+          "verified:M1/A/absent/normal",
+          "verified:M1/B/absent/normal",
+          "verified:M2/A/absent/normal",
+          "verified:M2/B/absent/normal",
+          "verified:M3/A/absent/normal",
+          "verified:M3/B/absent/normal",
+          "verified:M4/A/absent/normal",
+          "verified:M4/B/absent/normal",
+          "checkpoint:verify"
+        ]
+      },
+      "matrix": {
+        "M1": "B",
+        "M2": "B",
+        "M3": "A",
+        "M4": "B"
+      },
+      "verdict": "ACCEPT_FUNCTIONALLY",
+      "baseline": 10,
+      "candidate": 15,
+      "observationHash": "006c7c0917cfc20a2c447002c6b0f3df7af7302f03ad737746fc85ed833d7497"
+    },
+    {
+      "boundary": "checkpoint:investigate",
+      "runId": "fad9d807-bef8-4f8c-aebd-200e8b345d17",
+      "first": {
+        "pid": 16460,
+        "code": null,
+        "signal": "SIGKILL",
+        "events": [
+          "checkpoint:input",
+          "call:investigate",
+          "saved:investigate",
+          "checkpoint:investigate"
+        ]
+      },
+      "restart": {
+        "pid": 37520,
+        "code": 0,
+        "signal": null,
+        "events": [
+          "call:propose",
+          "saved:propose",
+          "checkpoint:propose",
+          "checkpoint:final",
+          "verified:healthy/A/absent/normal",
+          "verified:healthy/B/absent/normal",
+          "verified:M1/A/absent/normal",
+          "verified:M1/B/absent/normal",
+          "verified:M2/A/absent/normal",
+          "verified:M2/B/absent/normal",
+          "verified:M3/A/absent/normal",
+          "verified:M3/B/absent/normal",
+          "verified:M4/A/absent/normal",
+          "verified:M4/B/absent/normal",
+          "checkpoint:verify"
+        ]
+      },
+      "completed": [
+        "input",
+        "investigate"
+      ],
+      "next": [
+        "propose"
+      ],
+      "verdict": "ACCEPT_FUNCTIONALLY",
+      "matrix": {
+        "M1": "B",
+        "M2": "B",
+        "M3": "A",
+        "M4": "B"
+      },
+      "observationHash": "006c7c0917cfc20a2c447002c6b0f3df7af7302f03ad737746fc85ed833d7497"
+    },
+    {
+      "boundary": "checkpoint:propose",
+      "runId": "b59cdb5b-4fc7-47e0-a90a-b06814a0f94c",
+      "first": {
+        "pid": 36268,
+        "code": null,
+        "signal": "SIGKILL",
+        "events": [
+          "checkpoint:input",
+          "call:investigate",
+          "saved:investigate",
+          "checkpoint:investigate",
+          "call:propose",
+          "saved:propose",
+          "checkpoint:propose"
+        ]
+      },
+      "restart": {
+        "pid": 36808,
+        "code": 0,
+        "signal": null,
+        "events": [
+          "checkpoint:final",
+          "verified:healthy/A/absent/normal",
+          "verified:healthy/B/absent/normal",
+          "verified:M1/A/absent/normal",
+          "verified:M1/B/absent/normal",
+          "verified:M2/A/absent/normal",
+          "verified:M2/B/absent/normal",
+          "verified:M3/A/absent/normal",
+          "verified:M3/B/absent/normal",
+          "verified:M4/A/absent/normal",
+          "verified:M4/B/absent/normal",
+          "checkpoint:verify"
+        ]
+      },
+      "completed": [
+        "input",
+        "investigate",
+        "propose"
+      ],
+      "next": [
+        "final"
+      ],
+      "verdict": "ACCEPT_FUNCTIONALLY",
+      "matrix": {
+        "M1": "B",
+        "M2": "B",
+        "M3": "A",
+        "M4": "B"
+      },
+      "observationHash": "006c7c0917cfc20a2c447002c6b0f3df7af7302f03ad737746fc85ed833d7497"
+    },
+    {
+      "boundary": "verified:healthy/A/absent/normal",
+      "runId": "77899fff-5924-43ab-9a98-801960f66181",
+      "first": {
+        "pid": 36832,
+        "code": null,
+        "signal": "SIGKILL",
+        "events": [
+          "checkpoint:input",
+          "call:investigate",
+          "saved:investigate",
+          "checkpoint:investigate",
+          "call:propose",
+          "saved:propose",
+          "checkpoint:propose",
+          "checkpoint:final",
+          "verified:healthy/A/absent/normal"
+        ]
+      },
+      "restart": {
+        "pid": 31676,
+        "code": 0,
+        "signal": null,
+        "events": [
+          "verified:healthy/A/absent/normal",
+          "verified:healthy/B/absent/normal",
+          "verified:M1/A/absent/normal",
+          "verified:M1/B/absent/normal",
+          "verified:M2/A/absent/normal",
+          "verified:M2/B/absent/normal",
+          "verified:M3/A/absent/normal",
+          "verified:M3/B/absent/normal",
+          "verified:M4/A/absent/normal",
+          "verified:M4/B/absent/normal",
+          "checkpoint:verify"
+        ]
+      },
+      "completed": [
+        "input",
+        "investigate",
+        "propose",
+        "final"
+      ],
+      "next": [],
+      "verdict": "ACCEPT_FUNCTIONALLY",
+      "matrix": {
+        "M1": "B",
+        "M2": "B",
+        "M3": "A",
+        "M4": "B"
+      },
+      "observationHash": "006c7c0917cfc20a2c447002c6b0f3df7af7302f03ad737746fc85ed833d7497"
+    },
+    {
+      "boundary": "saved:investigate",
+      "runId": "f2ac477e-c849-451a-8c2a-4ab9c8e898cf",
+      "first": {
+        "pid": 36056,
+        "code": null,
+        "signal": "SIGKILL",
+        "events": [
+          "checkpoint:input",
+          "call:investigate",
+          "saved:investigate"
+        ]
+      },
+      "restart": {
+        "pid": 33044,
+        "code": 0,
+        "signal": null,
+        "events": [
+          "reuse:investigate",
+          "checkpoint:investigate",
+          "call:propose",
+          "saved:propose",
+          "checkpoint:propose",
+          "checkpoint:final",
+          "verified:healthy/A/absent/normal",
+          "verified:healthy/B/absent/normal",
+          "verified:M1/A/absent/normal",
+          "verified:M1/B/absent/normal",
+          "verified:M2/A/absent/normal",
+          "verified:M2/B/absent/normal",
+          "verified:M3/A/absent/normal",
+          "verified:M3/B/absent/normal",
+          "verified:M4/A/absent/normal",
+          "verified:M4/B/absent/normal",
+          "checkpoint:verify"
+        ]
+      },
+      "completed": [
+        "input"
+      ],
+      "next": [
+        "investigate"
+      ],
+      "verdict": "ACCEPT_FUNCTIONALLY",
+      "matrix": {
+        "M1": "B",
+        "M2": "B",
+        "M3": "A",
+        "M4": "B"
+      },
+      "observationHash": "006c7c0917cfc20a2c447002c6b0f3df7af7302f03ad737746fc85ed833d7497"
+    },
+    {
+      "boundary": "saved:propose",
+      "runId": "06fb7aae-c8d0-4965-aa74-a8794ae1855e",
+      "first": {
+        "pid": 16612,
+        "code": null,
+        "signal": "SIGKILL",
+        "events": [
+          "checkpoint:input",
+          "call:investigate",
+          "saved:investigate",
+          "checkpoint:investigate",
+          "call:propose",
+          "saved:propose"
+        ]
+      },
+      "restart": {
+        "pid": 6880,
+        "code": 0,
+        "signal": null,
+        "events": [
+          "reuse:propose",
+          "checkpoint:propose",
+          "checkpoint:final",
+          "verified:healthy/A/absent/normal",
+          "verified:healthy/B/absent/normal",
+          "verified:M1/A/absent/normal",
+          "verified:M1/B/absent/normal",
+          "verified:M2/A/absent/normal",
+          "verified:M2/B/absent/normal",
+          "verified:M3/A/absent/normal",
+          "verified:M3/B/absent/normal",
+          "verified:M4/A/absent/normal",
+          "verified:M4/B/absent/normal",
+          "checkpoint:verify"
+        ]
+      },
+      "completed": [
+        "input",
+        "investigate"
+      ],
+      "next": [
+        "propose"
+      ],
+      "verdict": "ACCEPT_FUNCTIONALLY",
+      "matrix": {
+        "M1": "B",
+        "M2": "B",
+        "M3": "A",
+        "M4": "B"
+      },
+      "observationHash": "006c7c0917cfc20a2c447002c6b0f3df7af7302f03ad737746fc85ed833d7497"
+    },
+    {
+      "boundary": "call:investigate",
+      "runId": "50efe06b-53ac-4555-8529-a9c687c6c7da",
+      "first": {
+        "pid": 37100,
+        "code": null,
+        "signal": "SIGKILL",
+        "events": [
+          "checkpoint:input",
+          "call:investigate"
+        ]
+      },
+      "restart": {
+        "pid": 38040,
+        "code": 0,
+        "signal": null,
+        "events": []
+      },
+      "completed": [
+        "input"
+      ],
+      "next": [
+        "investigate"
+      ],
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "boundary": "call:propose",
+      "runId": "558cfd84-2723-4748-9607-609036e6058a",
+      "first": {
+        "pid": 10448,
+        "code": null,
+        "signal": "SIGKILL",
+        "events": [
+          "checkpoint:input",
+          "call:investigate",
+          "saved:investigate",
+          "checkpoint:investigate",
+          "call:propose"
+        ]
+      },
+      "restart": {
+        "pid": 15776,
+        "code": 0,
+        "signal": null,
+        "events": []
+      },
+      "completed": [
+        "input",
+        "investigate"
+      ],
+      "next": [
+        "propose"
+      ],
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "boundary": "completed",
+      "verdict": "ACCEPT_FUNCTIONALLY",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "missingClaim",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "providerError",
+      "attempts": 1,
+      "verdict": "INCONCLUSIVE"
+    },
+    {
+      "fault": "missing",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "truncated",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "checksum",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "noCheckpoint",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "wrongFrontier",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "foreignRun",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "wrongStage",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "wrongRequest",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "wrongResponse",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "missingRecord",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "unknownStatus",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    },
+    {
+      "fault": "incompleteTrials",
+      "verdict": "INCONCLUSIVE",
+      "repeatedCalls": 0
+    }
+  ]
+}

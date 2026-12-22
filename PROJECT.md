@@ -90,8 +90,35 @@ SonarQube reported a high-severity weak-hashing issue at `repair/patch.js:9`. Th
 
 The full offline suite passed **15/15** on Node.js 24.24.0 (13.568 seconds, no skips). Two new regression tests cover both files: LF and CRLF versions pass, while changed content and missing trailing newlines fail. Both pins also matched the reviewed Git objects. Historical experiments and run reports were unchanged. No issue was suppressed or quality gate changed. SonarQube confirmation requires a new analysis.
 
+## Phase 4A — checkpoint experiment (December 21, 2026)
+
+The [first attempt](runs/crash-recovery-2026-12-21T13-19-34.733Z/report.json) saved Omega's automatic `input` node too early. The [second](runs/crash-recovery-2026-12-21T13-20-01.692Z/report.json) resumed but checked the wrong output shape. The [corrected experiment](runs/crash-recovery-2026-12-21T13-21-01.403Z/report.json) selected the boundary by node names and checked the numeric output directly. After forced termination the checkpoint hash was unchanged, `add` ran once, `double` started twice and the new process returned 42. An interrupted tool can run again; a checkpoint alone cannot prevent duplicate billing.
+
+## Phase 4B — durable offline ENV-001 repair (December 21, 2026)
+
+Start a mock run and keep the printed run ID. After the original process has exited, resume that same ID rather than starting another run:
+
+```powershell
+& .\.tools\node-v24.24.0-win-x64\node.exe repair/run.js --mock
+& .\.tools\node-v24.24.0-win-x64\node.exe repair/run.js --mock --resume <run-id>
+```
+
+Replace `<run-id>` with the printed UUID. Private state lives in ignored `.omega/repair/<run-id>/`. Omega 1.5.0's `AgentWorkflowRunner` waits for `onCheckpoint` at each completed graph step (`durability: 'sync'`). A flushed temporary file replaces the previous snapshot by rename. The snapshot holds the latest checkpoint, request records and, once complete, the verifier's raw observations. `resume` restores the same graph. A completed verification is evaluated again from observations, not a saved verdict. A partial verification restarts all 25 local trials.
+
+Before each provider call the workflow exclusively creates a request claim and saves a pending record. Validated responses are saved before the next Omega checkpoint. Recovery checks run ID, mode, stage, SHA-256 of the request and response, the pinned input and the checkpoint's completed and next steps. A saved response can fill the gap before its checkpoint without another call. Missing, damaged or uncertain state returns `INCONCLUSIVE`. Live resume cannot dispatch a new request. A **new** live run is a separate, potentially billed operation; review any uncertain outcome first.
+
+**Observed:** [Sanitized mock evidence](runs/recovery-mock-2026-12-21T13-32-46.390Z.json). The full offline `node.exe --test` suite passed **26/26** (15 existing, 11 recovery tests; 77.614 seconds, zero skipped). Seven worker processes were forcibly stopped and restarted:
+
+- After investigation, after proposal and after the first verification trial, recovery matched the uninterrupted control. Two more interruptions between saving a response and saving its Omega checkpoint reused that response. Each of these five runs called each mock provider once in total.
+- All five recovered runs and the control returned `ACCEPT_FUNCTIONALLY`, with M1 → B, M2 → B, M3 → A, M4 → B. The finding, patch, verdict, reasons and all 10 baseline and 15 candidate observations matched after excluding process IDs, timestamps and durations.
+- Both interruptions at mock provider entry left pending records. Neither restart called a provider. A provider error, missing claim, missing or damaged snapshot, mismatched bindings, unknown request status and incomplete trial evidence also failed closed. No live AI requests were made.
+
+To regenerate a new timestamped summary, set `$env:PROOFSHIFT_RECOVERY_EVIDENCE = '1'` for the test process and run the full suite. The summary records stage events, process exits, decisions and comparison hashes, not prompts or responses.
+
+**Assumptions and limits:** One writer per run, a trusted local filesystem and the same code and dependency versions. State is plaintext; checksums detect corruption, not hostile rewriting or rollback. This tests process termination, not power loss, concurrent recovery, actual provider billing or unattended operation. Mock provider entry simulates uncertainty; it does not prove whether an external service received a request. A human must reconcile that case.
+
 ## Remaining work
 1. **Quality gate:** After authorization, create the public repository with a README and open-source license, connect SonarQube Cloud and verify the event gate on real code. Do not treat a passing main branch as a candidate result.
-2. **Recovery and overnight evidence:** Implement the workflow, kill it mid-stage and resume from a saved Omega checkpoint without repeating completed stages. Make interrupted steps safe to retry. Separately confirm Windows will stay awake and run useful verification batches unattended for at least six consecutive hours. Preserve sanitized logs and the morning report.
+2. **Overnight evidence:** Confirm Windows will stay awake and run useful verification batches unattended for at least six consecutive hours. Preserve sanitized logs and the morning report.
 
-The live handoff is recorded. The SonarQube gate, durable crash recovery and six-hour unattended run remain unverified.
+Offline and live process recovery are verified for the tested cases. The six-hour local endurance experiment is complete. SonarQube confirmation remains pending. See README.md for the latest measured results and evidence.

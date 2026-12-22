@@ -18,6 +18,28 @@ The application defaults to two workers. Test A sets `PROOFSHIFT_MAX_WORKERS` to
 4. **Verify.** Fresh Node processes check both orders, an absent or pre-existing override, exceptional cleanup and four deliberately defective implementations. Each defect is tested in isolation against the original and repaired tests. A crash or missing observation is not a detection.
 5. **Report.** Timestamped JSON under `runs/` distinguishes `mock` from `live`. `ACCEPT_FUNCTIONALLY` means the measured checks passed. Unsupported edits, lost detections or bad restoration cause rejection. Insufficient evidence is `INCONCLUSIVE`.
 
+## Local endurance and recovery results
+
+On December 22, 2026, ProofShift completed 392 unattended repair experiments using Qwen3 4B Instruct through Ollama, Omega and Tirion.
+
+| Metric | Result |
+|---|---:|
+| Duration | 6h 45s |
+| Functional acceptance | 388/392 (98.98%) |
+| Rejected | 0 |
+| Inconclusive | 4 |
+| Regression tests | 28/28 |
+
+Three inconclusive runs were Tirion subprocess timeouts. The fourth failed during investigation for an undetermined reason. No unresolved candidate was accepted.
+
+A forced process termination after both validated responses were saved was followed by successful recovery in 1.824 seconds. Both request claims and response hashes matched before and after recovery. Verification completed all 25 observations and retained M1-M4 detection.
+
+Evidence: [Endurance log](runs/night-local-f8f0c745-6f88-43a5-a8fc-6021feb26a7c.jsonl) and [SHA-256 manifest](runs/endurance-manifest.json).
+
+Individual reports not included in the repository remain preserved locally. These experiments demonstrate repeatability for ENV-001, not correctness across arbitrary defects.
+
+Functional acceptance does not authorize a merge.
+
 ## Reproduce offline
 
 Tested on Windows with Node.js 24.24.0 and npm 11.21.3. Use a clean checkout and run these PowerShell commands from the repository root. The portable `.tools/` runtime is not committed. Use Node 24.24.0 on PATH, or activate an existing portable copy as described in [PROJECT.md](PROJECT.md).
@@ -44,4 +66,4 @@ The first command succeeds only when the intended B assertion fails in exactly t
 
 Live inference is optional, may cost money and requires separate authorization, a local Gemini credential and an authenticated Tirion installation. See [project notes](PROJECT.md) for the Windows-specific setup and limits. Never commit `.env` or unreviewed provider output.
 
-The verifier supports a narrow synchronous test fixture, not arbitrary repositories or hostile code. It cannot prove correctness for untested defects. SonarQube quality-gate integration, durable recovery and a six-hour unattended run are still pending. Nothing merges automatically.
+The verifier supports a narrow synchronous test fixture, not arbitrary repositories or hostile code. It cannot prove correctness for untested defects. Durable recovery and six-hour unattended execution are verified for ENV-001. SonarQube quality-gate confirmation for the new revision remains pending. Nothing merges automatically.

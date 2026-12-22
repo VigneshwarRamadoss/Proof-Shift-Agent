@@ -31,14 +31,16 @@ function runCandidate(t, body) {
     pid: child.pid, exitCode: child.status, ...inspect(t, child) };
 }
 
-export function verify(body, deadline) {
+export function verify(body, deadline, observe = () => {}) {
   // Synchronous child processes block timer callbacks, so also check the clock directly.
   function checkBudget() {
     if (performance.now() + 5000 > deadline) throw new Error('Verification time limit');
   }
   const baseline = after.isolation.map(t => {
     checkBudget();
-    return execute('original', t);
+    const result = execute('original', t);
+    observe(`verified:${t.id}`);
+    return result;
   });
   const trials = after.campaign.map(t => {
     checkBudget();
