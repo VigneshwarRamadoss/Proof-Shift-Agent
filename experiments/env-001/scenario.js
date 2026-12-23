@@ -3,9 +3,14 @@ import { workerLimit } from './worker-limit.js';
 
 const tests = {
   A() {
-    process.env.PROOFSHIFT_MAX_WORKERS = '3';
-    assert.strictEqual(workerLimit(), 3);
-    // Deliberately leak the override into the next test in this process.
+    const previous = process.env.PROOFSHIFT_MAX_WORKERS;
+    try {
+      process.env.PROOFSHIFT_MAX_WORKERS = '3';
+      assert.strictEqual(workerLimit(), 3);
+    } finally {
+      if (previous === undefined) delete process.env.PROOFSHIFT_MAX_WORKERS;
+      else process.env.PROOFSHIFT_MAX_WORKERS = previous;
+    }
   },
   B() {
     assert.strictEqual(workerLimit(), 2);
