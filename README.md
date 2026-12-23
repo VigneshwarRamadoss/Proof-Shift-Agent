@@ -13,7 +13,7 @@ The application defaults to two workers. Test A sets `PROOFSHIFT_MAX_WORKERS` to
 ## How it works
 
 1. **Investigate.** Future AGI Omega runs two sequential agent steps. The investigator receives a checked summary of the recorded ENV-001 trials. Its diagnosis must agree with the observed failure before the handoff.
-2. **Propose.** In live mode Gemini investigates and a tool-disabled Tirion CLI receives the evidence and Test A over standard input. It can propose only a replacement body, not commands or target paths.
+2. **Propose.** The local Nightshift runner uses Ollama for investigation; the earlier cloud runner uses Gemini. A tool-disabled Tirion CLI receives the evidence and Test A over standard input. It can propose only a replacement body, not commands or target paths.
 3. **Restrict.** An independent allowlist checks the exact save, assertion and cleanup structure. A child process checks it again before loading the candidate in memory. The original files stay unchanged.
 4. **Verify.** Fresh Node processes check both orders, an absent or pre-existing override, exceptional cleanup and four deliberately defective implementations. Each defect is tested in isolation against the original and repaired tests. A crash or missing observation is not a detection.
 5. **Report.** Timestamped JSON under `runs/` distinguishes `mock` from `live`. `ACCEPT_FUNCTIONALLY` means the measured checks passed. Unsupported edits, lost detections or bad restoration cause rejection. Insufficient evidence is `INCONCLUSIVE`.
@@ -24,21 +24,22 @@ On December 22, 2026, ProofShift completed 392 unattended repair experiments usi
 
 | Metric | Result |
 |---|---:|
-| Duration | 6h 45s |
+| Duration | 6h 00m 45.168s |
 | Functional acceptance | 388/392 (98.98%) |
 | Rejected | 0 |
 | Inconclusive | 4 |
-| Regression tests | 28/28 |
+| Historical report hashes verified locally | 392/392 |
+| Full regression suite | 43/43 passed |
 
 Three inconclusive runs were Tirion subprocess timeouts. The fourth failed during investigation for an undetermined reason. No unresolved candidate was accepted.
 
-A forced process termination after both validated responses were saved was followed by successful recovery in 1.824 seconds. Both request claims and response hashes matched before and after recovery. Verification completed all 25 observations and retained M1-M4 detection.
+The [latest live crash recovery](runs/local-repair-a0565280-f44c-4012-8167-a3b0fbc691fa-417bd437-24c6-4626-877f-8c5c19e6295d.json) completed in **2.248 seconds** on December 23. The resumed run completed 25 verification trials. Both request and response hashes were unchanged for investigation and proposal.
 
-Evidence: [Endurance log](runs/night-local-f8f0c745-6f88-43a5-a8fc-6021feb26a7c.jsonl) and [SHA-256 manifest](runs/endurance-manifest.json).
+**Review the evidence:** [Morning report](runs/morning-report.md) · [Endurance log](runs/night-local-f8f0c745-6f88-43a5-a8fc-6021feb26a7c.jsonl) · [SHA-256 manifest](runs/endurance-manifest.json)
 
-Individual reports not included in the repository remain preserved locally. These experiments demonstrate repeatability for ENV-001, not correctness across arbitrary defects.
+The morning report reflects the complete evidence stored locally. The public repository contains only selected individual reports. Regenerating the summary from a public checkout may therefore produce `INCOMPLETE` and exit code `1`. An unavailable file is not a hash mismatch.
 
-Functional acceptance does not authorize a merge.
+These results measure repeatability on ENV-001, not correctness across arbitrary defects. **Functional acceptance does not authorize a merge.**
 
 ## Reproduce offline
 
@@ -62,8 +63,44 @@ node.exe experiments/verification/run.js
 
 The first command succeeds only when the intended B assertion fails in exactly the expected order. The second compares manual fixtures before and after the fourth defect is added. Expected rejections are valid experimental results.
 
+## Review the night without running repairs
+
+From the repository root, print Markdown to standard output with Node.js alone. The defaults select the December 22 log and manifest; both paths can also be supplied explicitly.
+
+```powershell
+node.exe repair/morning-report.mjs
+node.exe repair/morning-report.mjs runs/night-local-f8f0c745-6f88-43a5-a8fc-6021feb26a7c.jsonl runs/endurance-manifest.json
+```
+
+## Run locally with Ollama (Windows)
+
+For live experiments, install the project dependencies and run Ollama with `qwen3:4b-instruct` available at `http://127.0.0.1:11434/v1`. Configure Tirion's `ollama` profile for the local service. The proposal adapter launches **`M:\Tirion\tirion.exe`** directly. Installing Tirion elsewhere on `PATH` is not sufficient. The mock workflow and morning report do not need this executable.
+
+Set these variables in PowerShell, then choose **one** command for the intended operation:
+
+```powershell
+$env:OLLAMA_NUM_CTX = "16384"
+$env:TIRION_OFFLINE = '1'
+$env:TIRION_BUILD_PROVIDER_PROFILE = 'ollama'
+$env:TIRION_BUILD_BASE_MODEL = 'qwen3:4b-instruct'
+```
+
+```powershell
+# Start one new experiment
+node.exe repair/local-run.mjs --once
+
+# Start a new six-hour batch
+node.exe repair/local-run.mjs --night
+
+# Resume an interrupted experiment on the original machine
+$runId = Read-Host 'Interrupted experiment UUID'
+node.exe repair/local-run.mjs --resume $runId
+```
+
+Resume only after the original process exits. Use the individual run ID, not the night ID. Recovery needs the original private state; a public JSON report cannot replace it. See [project notes](PROJECT.md#local-nightshift-runner) for stop conditions and recovery limits.
+
 ## Scope and safety
 
-Live inference is optional, may cost money and requires separate authorization, a local Gemini credential and an authenticated Tirion installation. See [project notes](PROJECT.md) for the Windows-specific setup and limits. Never commit `.env` or unreviewed provider output.
+The local Ollama runner does not need a Gemini key. The separate `repair/run.js --live` cloud workflow requires authorization, a Gemini credential and configured Tirion, and may incur charges. Never commit `.env` or unreviewed provider output.
 
 The verifier supports a narrow synchronous test fixture, not arbitrary repositories or hostile code. It cannot prove correctness for untested defects. Durable recovery and six-hour unattended execution are verified for ENV-001. SonarQube quality-gate confirmation for the new revision remains pending. Nothing merges automatically.

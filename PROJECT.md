@@ -117,8 +117,38 @@ To regenerate a new timestamped summary, set `$env:PROOFSHIFT_RECOVERY_EVIDENCE 
 
 **Assumptions and limits:** One writer per run, a trusted local filesystem and the same code and dependency versions. State is plaintext; checksums detect corruption, not hostile rewriting or rollback. This tests process termination, not power loss, concurrent recovery, actual provider billing or unattended operation. Mock provider entry simulates uncertainty; it does not prove whether an external service received a request. A human must reconcile that case.
 
-## Remaining work
-1. **Quality gate:** After authorization, create the public repository with a README and open-source license, connect SonarQube Cloud and verify the event gate on real code. Do not treat a passing main branch as a candidate result.
-2. **Overnight evidence:** Confirm Windows will stay awake and run useful verification batches unattended for at least six consecutive hours. Preserve sanitized logs and the morning report.
+## Nightshift submission results — December 22–23, 2026
 
-Offline and live process recovery are verified for the tested cases. The six-hour local endurance experiment is complete. SonarQube confirmation remains pending. See README.md for the latest measured results and evidence.
+The [six-hour endurance log](runs/night-local-f8f0c745-6f88-43a5-a8fc-6021feb26a7c.jsonl) covers **6h 00m 45.168s**. Of 392 ENV-001 experiments, 388 were functionally accepted (**98.98%**), 0 rejected and 4 inconclusive. Three reports confirmed Tirion subprocess timeouts. One investigation did not complete; its cause is unknown. The full regression suite passed **43/43**.
+
+The [morning report](runs/morning-report.md) was generated from the complete local evidence. The log and all 392 historical report hashes matched the [SHA-256 manifest](runs/endurance-manifest.json) locally. The public repository contains selected individual reports, not the full local collection. A public checkout may therefore report `INCOMPLETE` even when the log and final counts reconcile. Missing files cannot substantiate failure categories; a conflicting hash is a separate integrity failure.
+
+The [December 23 live crash recovery](runs/local-repair-a0565280-f44c-4012-8167-a3b0fbc691fa-417bd437-24c6-4626-877f-8c5c19e6295d.json) completed in **2.248 seconds** with `ACCEPT_FUNCTIONALLY` after 25 verification trials (10 baseline, 15 candidate). The before/after comparison found unchanged request and response hashes for both investigation and proposal. The linked report records the resumed result, not the private recovery state.
+
+## Local Nightshift runner
+
+Unlike the earlier Gemini experiment, `repair/local-run.mjs` uses Omega's chat-completions adapter with Ollama at `http://127.0.0.1:11434/v1/chat/completions`. Start Ollama with `qwen3:4b-instruct` available and configure Tirion's `ollama` profile for local inference. The Windows proposal adapter invokes the absolute path `M:\Tirion\tirion.exe` without a shell or `PATH` lookup. It sends the prompt over stdin, denies tools and limits Tirion to one model request.
+
+With dependencies installed and Node.js 24.24.0 on `PATH`, set the required environment in the same PowerShell session at the repository root:
+
+```powershell
+$env:OLLAMA_NUM_CTX = "16384"
+$env:TIRION_OFFLINE = '1'
+$env:TIRION_BUILD_PROVIDER_PROFILE = 'ollama'
+$env:TIRION_BUILD_BASE_MODEL = 'qwen3:4b-instruct'
+```
+
+Choose the operation separately:
+
+| PowerShell command | Behaviour |
+|---|---|
+| `node.exe repair/local-run.mjs --once` | Start a new experiment and print its run ID. |
+| `node.exe repair/local-run.mjs --night` | Start sequential jobs for six hours. The last job can finish after the deadline. The runner stops early below 2 GiB free space or after three consecutive inconclusive results. |
+| `node.exe repair/local-run.mjs --resume $runId` | Set `$runId` to the interrupted job UUID, not the night UUID. Wait for the original process to exit. Recovery uses the same private state and cannot issue new provider requests. |
+| `node.exe repair/morning-report.mjs` | Read the submission log and manifest and print Markdown without inference. Optional arguments: `[log-path] [manifest-path]`. No Ollama, Tirion or provider settings are needed. |
+
+A new night writes a new JSONL log and individual reports. The reporting command defaults to the submission evidence, not the newest run. To review another night, supply its log and matching manifest in `runs/`. The generator exits nonzero for incomplete or invalid evidence.
+
+## Review status
+
+**SonarQube Cloud confirmation is pending for the new revision.** Check the exact revision against the unchanged quality gate; an earlier branch result is not approval. The measurements cover ENV-001 and the tested recovery boundaries only. Functional acceptance does not authorize a merge. Human review is required.
