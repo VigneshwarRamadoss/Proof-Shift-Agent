@@ -1,0 +1,13 @@
+{
+  "provenance": "User-provided PowerShell output, December 23 2026; recorded verbatim for the live transport result. Not a separate assistant-executed command.",
+  "source": "live",
+  "decision": "READY_FOR_HUMAN_REVIEW",
+  "qualityGate": "PASSED",
+  "merge": "NOT_PERMITTED",
+  "functionalVerdict": "ACCEPT_FUNCTIONALLY",
+  "candidateSha256": "5c46ee6eb44e0161b132edd6ba265b76be7bec5d024fa03303d12a08e44441bb",
+  "commit": "049ec61648d08af307d371087fe80c4ef062d7d9",
+  "prNumber": 2,
+  "checkRunId": 158628307951,
+  "evidenceURL": "https://sonarcloud.io/dashboard?id=VigneshwarRamadoss_Proof-Shift-Agent&pullRequest=2"
+}

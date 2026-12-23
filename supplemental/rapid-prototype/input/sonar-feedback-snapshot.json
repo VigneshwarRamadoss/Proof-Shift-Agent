@@ -1,0 +1,112 @@
+{
+  "source": "Replay of live public GitHub PR/contents connector responses and exact-commit checks API observed in browser; normalized fields only. Not a fresh network request.",
+  "observedAt": "2026-12-23",
+  "expected": {
+    "owner": "VigneshwarRamadoss",
+    "repo": "Proof-Shift-Agent",
+    "repositoryId": 1503272219,
+    "prNumber": 2,
+    "branch": "proofshift-candidate-sonar-review",
+    "base": "main",
+    "baseSha": "ad05d6b78f5c2af71161933ac30fac9729200525",
+    "commit": "049ec61648d08af307d371087fe80c4ef062d7d9",
+    "projectKey": "VigneshwarRamadoss_Proof-Shift-Agent",
+    "target": "experiments/env-001/scenario.js"
+  },
+  "prBefore": {
+    "number": 2,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": {
+      "ref": "proofshift-candidate-sonar-review",
+      "sha": "049ec61648d08af307d371087fe80c4ef062d7d9",
+      "repo": {
+        "id": 1503272219,
+        "full_name": "VigneshwarRamadoss/Proof-Shift-Agent"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "ad05d6b78f5c2af71161933ac30fac9729200525",
+      "repo": {
+        "id": 1503272219,
+        "full_name": "VigneshwarRamadoss/Proof-Shift-Agent"
+      }
+    }
+  },
+  "prAfter": {
+    "number": 2,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": {
+      "ref": "proofshift-candidate-sonar-review",
+      "sha": "049ec61648d08af307d371087fe80c4ef062d7d9",
+      "repo": {
+        "id": 1503272219,
+        "full_name": "VigneshwarRamadoss/Proof-Shift-Agent"
+      }
+    },
+    "base": {
+      "ref": "main",
+      "sha": "ad05d6b78f5c2af71161933ac30fac9729200525",
+      "repo": {
+        "id": 1503272219,
+        "full_name": "VigneshwarRamadoss/Proof-Shift-Agent"
+      }
+    }
+  },
+  "content": {
+    "type": "file",
+    "path": "experiments/env-001/scenario.js",
+    "encoding": "base64",
+    "content": "aW1wb3J0IGFzc2VydCBmcm9tICdub2RlOmFzc2VydC9zdHJpY3QnOwppbXBv\ncnQgeyB3b3JrZXJMaW1pdCB9IGZyb20gJy4vd29ya2VyLWxpbWl0LmpzJzsK\nCmNvbnN0IHRlc3RzID0gewogIEEoKSB7CiAgICBjb25zdCBwcmV2aW91cyA9\nIHByb2Nlc3MuZW52LlBST09GU0hJRlRfTUFYX1dPUktFUlM7CiAgICB0cnkg\newogICAgICBwcm9jZXNzLmVudi5QUk9PRlNISUZUX01BWF9XT1JLRVJTID0g\nJzMnOwogICAgICBhc3NlcnQuc3RyaWN0RXF1YWwod29ya2VyTGltaXQoKSwg\nMyk7CiAgICB9IGZpbmFsbHkgewogICAgICBpZiAocHJldmlvdXMgPT09IHVu\nZGVmaW5lZCkgZGVsZXRlIHByb2Nlc3MuZW52LlBST09GU0hJRlRfTUFYX1dP\nUktFUlM7CiAgICAgIGVsc2UgcHJvY2Vzcy5lbnYuUFJPT0ZTSElGVF9NQVhf\nV09SS0VSUyA9IHByZXZpb3VzOwogICAgfQogIH0sCiAgQigpIHsKICAgIGFz\nc2VydC5zdHJpY3RFcXVhbCh3b3JrZXJMaW1pdCgpLCAyKTsKICB9LAp9OwoK\nY29uc3Qgc3RhdGUgPSAoKSA9PiBwcm9jZXNzLmVudi5QUk9PRlNISUZUX01B\nWF9XT1JLRVJTID8/IG51bGw7CmNvbnN0IHN0ZXBzID0gW107CmZvciAoY29u\nc3QgbmFtZSBvZiBwcm9jZXNzLmFyZ3Yuc2xpY2UoMikpIHsKICBjb25zdCBi\nZWZvcmUgPSBzdGF0ZSgpOwogIGxldCBmYWlsdXJlID0gbnVsbDsKICB0cnkg\newogICAgdGVzdHNbbmFtZV0oKTsKICB9IGNhdGNoIChlcnJvcikgewogICAg\naWYgKCEoZXJyb3IgaW5zdGFuY2VvZiBhc3NlcnQuQXNzZXJ0aW9uRXJyb3Ip\nKSB0aHJvdyBlcnJvcjsKICAgIGNvbnN0IHsgY29kZSwgb3BlcmF0b3IsIGV4\ncGVjdGVkLCBhY3R1YWwgfSA9IGVycm9yOwogICAgZmFpbHVyZSA9IHsgY29k\nZSwgb3BlcmF0b3IsIGV4cGVjdGVkLCBhY3R1YWwgfTsKICAgIHByb2Nlc3Mu\nZXhpdENvZGUgPSAxOwogIH0KICBzdGVwcy5wdXNoKHsgbmFtZSwgYmVmb3Jl\nLCBhZnRlcjogc3RhdGUoKSwgZmFpbHVyZSB9KTsKICBpZiAoZmFpbHVyZSkg\nYnJlYWs7Cn0KcHJvY2Vzcy5zdGRvdXQud3JpdGUoSlNPTi5zdHJpbmdpZnko\neyBwaWQ6IHByb2Nlc3MucGlkLCBzdGVwcyB9KSk7Cg==\n",
+    "sha": "f8e3bc2f26639f321fb6899adaa5cbcafe1c7f31"
+  },
+  "checks": {
+    "total_count": 1,
+    "check_runs": [
+      {
+        "id": 158628307951,
+        "name": "SonarCloud Code Analysis",
+        "head_sha": "049ec61648d08af307d371087fe80c4ef062d7d9",
+        "details_url": "https://sonarcloud.io/dashboard?id=VigneshwarRamadoss_Proof-Shift-Agent&pullRequest=2",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-23T13:37:14Z",
+        "completed_at": "2026-12-23T13:37:34Z",
+        "output": {
+          "title": "Quality Gate passed"
+        },
+        "app": {
+          "id": 12526,
+          "slug": "sonarqubecloud",
+          "owner": {
+            "login": "SonarSource",
+            "id": 545988
+          }
+        },
+        "pull_requests": [
+          {
+            "number": 2,
+            "head": {
+              "ref": "proofshift-candidate-sonar-review",
+              "sha": "049ec61648d08af307d371087fe80c4ef062d7d9",
+              "repo": {
+                "id": 1503272219
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "ad05d6b78f5c2af71161933ac30fac9729200525",
+              "repo": {
+                "id": 1503272219
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

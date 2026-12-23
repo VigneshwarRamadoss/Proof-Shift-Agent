@@ -1,0 +1,5 @@
+review-output/
+fs-002-output/work/
+fs-002-output/live-fs-002-*.json
+experiments/fs-002/live-candidate-*.mjs
+experiments/fs-002/replay-candidate-*.mjs

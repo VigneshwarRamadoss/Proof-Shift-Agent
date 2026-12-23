@@ -1,0 +1,17 @@
+{
+  "pr": 2,
+  "prUrl": "https://github.com/VigneshwarRamadoss/Proof-Shift-Agent/pull/2",
+  "candidateCommit": "049ec61648d08af307d371087fe80c4ef062d7d9",
+  "candidateSha256": "5c46ee6eb44e0161b132edd6ba265b76be7bec5d024fa03303d12a08e44441bb",
+  "sonarCommentUrl": "https://github.com/VigneshwarRamadoss/Proof-Shift-Agent/pull/2#issuecomment-7994666853",
+  "sonarCommentTimestamp": "2026-12-23T13:37:35Z",
+  "sonarProject": "VigneshwarRamadoss_Proof-Shift-Agent",
+  "sonarDashboard": "https://sonarcloud.io/dashboard?id=VigneshwarRamadoss_Proof-Shift-Agent&pullRequest=2",
+  "status": "PASSED",
+  "newIssues": 0,
+  "securityHotspots": 0,
+  "coverageOnNewCode": "0.0%",
+  "duplicationOnNewCode": "0.0%",
+  "merge": "NOT_PERMITTED",
+  "note": "Observed SonarQube bot comment on single-commit unmerged draft PR; candidate matches local staged bytes, main unchanged. This is separate static analysis, not an automated Omega-Sonar integration or six-hour rerun."
+}

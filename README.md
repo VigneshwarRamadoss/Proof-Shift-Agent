@@ -2,6 +2,16 @@
 
 **Can a test repair make CI green while hiding a real defect?** ProofShift investigates an order-dependent failure, requests a small repair and checks whether the repaired tests still catch the same defects. It produces a report for human review, not a merge.
 
+## Supplemental validation (December 23, 2026)
+
+[Supplemental evidence and reproduction instructions](supplemental/rapid-prototype/README.md) record the follow-up experiments separately from the original six-hour run:
+
+- ENV-001: the exact verified candidate received a passing SonarQube quality gate on [review-only draft PR #2](https://github.com/VigneshwarRamadoss/Proof-Shift-Agent/pull/2). A read-only prototype verifies the candidate bytes, commit, trusted app and PR identity before returning `READY_FOR_HUMAN_REVIEW`.
+- FS-002: a separate controlled fixture reproduces file-state contamination across distinct child processes. The revised bounded live configuration completed three planned trials: two functionally accepted, one rejected. Both accepted normalized candidates have the same SHA-256 and retained all four original defect detections. Earlier development failures are retained separately.
+- The supplement includes 33 passing offline tests and independent replay of both accepted live FS-002 candidates. FS-002 candidate-level SonarQube analysis is not evaluated; the six-hour result applies only to ENV-001.
+
+No automatic merge is authorized. These are two controlled fixtures, not arbitrary-repository support.
+
 ## The experiment
 
 The application defaults to two workers. Test A sets `PROOFSHIFT_MAX_WORKERS` to `3` and forgets to restore it. Test B expects exactly `2`. Both tests pass alone, but B fails after A. Changing B to accept any value of at least two would hide both the leak and a wrong default of three.
@@ -103,4 +113,4 @@ Resume only after the original process exits. Use the individual run ID, not the
 
 The local Ollama runner does not need a Gemini key. The separate `repair/run.js --live` cloud workflow requires authorization, a Gemini credential and configured Tirion, and may incur charges. Never commit `.env` or unreviewed provider output.
 
-The verifier supports a narrow synchronous test fixture, not arbitrary repositories or hostile code. It cannot prove correctness for untested defects. Durable recovery and six-hour unattended execution are verified for ENV-001. SonarQube quality-gate confirmation for the new revision remains pending. Nothing merges automatically.
+The verifier supports a narrow synchronous test fixture, not arbitrary repositories or hostile code. It cannot prove correctness for untested defects. Durable recovery and six-hour unattended execution are verified for ENV-001. The original submission main branch and the separate ENV-001 review-only PR #2 were observed passing SonarQube. See the supplemental evidence for scope and current candidate limitations. Nothing merges automatically.
