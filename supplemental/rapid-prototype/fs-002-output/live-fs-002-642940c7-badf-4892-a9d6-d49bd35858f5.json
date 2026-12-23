@@ -1,0 +1,69 @@
+{
+  "experiment": "FS-002",
+  "mode": "live",
+  "runId": "642940c7-badf-4892-a9d6-d49bd35858f5",
+  "startedAt": "2026-12-23T14:02:49.501Z",
+  "verdict": "REJECT",
+  "merge": "NOT_PERMITTED",
+  "qualityGate": "NOT_EVALUATED",
+  "events": [
+    {
+      "stage": "Validate independently measured FS-002 reproduction",
+      "time": "2026-12-23T14:02:49.502Z"
+    },
+    {
+      "stage": "Initialize real Omega runtime with telemetry disabled",
+      "time": "2026-12-23T14:02:49.504Z"
+    },
+    {
+      "stage": "Ollama investigates measured traces",
+      "time": "2026-12-23T14:02:52.253Z"
+    },
+    {
+      "stage": "Verify Omega handoff, then request bounded Tirion repair",
+      "time": "2026-12-23T14:03:00.169Z"
+    }
+  ],
+  "model": "qwen3:4b-instruct",
+  "investigationProvider": "Ollama",
+  "proposalProvider": "Tirion configured for Ollama",
+  "evidenceSha256": "c8e68802549ef5855d0e8c88034c6cf153da440d621d8c1cc7465e708d378044",
+  "reproduction": {
+    "trials": 40,
+    "failures": 10
+  },
+  "finding": {
+    "polluter": "A",
+    "victim": "B",
+    "expected": 2,
+    "actual": 3
+  },
+  "investigationRequests": 1,
+  "proposalRequests": 1,
+  "rejectedProposal": {
+    "rawSha256": "3b2129607d7a7c7ae59a74bfea6e230cf44aae26ef1aa3b6e43c8f1354eaf7a7",
+    "byteLength": 252,
+    "category": "OUTSIDE_REVIEWED_GRAMMAR",
+    "tokenCount": 61,
+    "automaticRetry": false
+  },
+  "omega": {
+    "status": "failed",
+    "steps": [
+      {
+        "id": "input",
+        "status": "succeeded"
+      },
+      {
+        "id": "investigate",
+        "status": "succeeded"
+      },
+      {
+        "id": "propose",
+        "status": "failed"
+      }
+    ]
+  },
+  "reason": "Could not complete: Verify Omega handoff, then request bounded Tirion repair",
+  "completedAt": "2026-12-23T14:03:29.633Z"
+}

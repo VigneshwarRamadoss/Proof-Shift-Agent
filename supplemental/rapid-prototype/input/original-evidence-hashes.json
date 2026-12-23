@@ -1,0 +1,22 @@
+[
+  {
+    "relativePath": "runs\\local-repair-a0565280-f44c-4012-8167-a3b0fbc691fa-417bd437-24c6-4626-877f-8c5c19e6295d.json",
+    "sha256": "0356a9e42d6c87e9f1dfdc3b0a170c1b72bda8dd86377e99d4686f212f26f304"
+  },
+  {
+    "relativePath": "runs\\night-local-f8f0c745-6f88-43a5-a8fc-6021feb26a7c.jsonl",
+    "sha256": "cd92c241dd37f9560d95d7894af15cd540d021b8fd19077a10e53cabbb498a63"
+  },
+  {
+    "relativePath": "runs\\endurance-manifest.json",
+    "sha256": "fc5aa372dddd65026cdc5bd2d483f518fb956155fa08db75d63c178ad9e5724b"
+  },
+  {
+    "relativePath": "runs\\morning-report.md",
+    "sha256": "68adee70b410b89483da87a745212152a69649340fd3f95672728b7137ca4f6a"
+  },
+  {
+    "relativePath": "experiments\\env-001\\scenario.js",
+    "sha256": "1a0112b8a2ad17fb59d062293dc0a526f1602bebafa75ad7d1d90dda9d92748b"
+  }
+]

@@ -1,0 +1,2231 @@
+{
+  "experiment": "FS-002",
+  "startedAt": "2026-12-23T13:45:59.802Z",
+  "completedAt": "2026-12-23T13:46:09.970Z",
+  "mode": "manual-controlled-prototype",
+  "hypothesis": "File state can persist across process boundaries; a valid repair must restore it and retain original defect detections.",
+  "reproducedOrders": 40,
+  "orderDependentFailures": 10,
+  "healthyCandidateOrders": 4,
+  "cleanupRestoration": 4,
+  "mutantsPreserved": 4,
+  "weakenedMissed": [
+    "M1",
+    "M4"
+  ],
+  "matrix": {
+    "M1": {
+      "original": [
+        "B"
+      ],
+      "cleanup": [
+        "B"
+      ],
+      "weakened": []
+    },
+    "M2": {
+      "original": [
+        "B"
+      ],
+      "cleanup": [
+        "B"
+      ],
+      "weakened": [
+        "B"
+      ]
+    },
+    "M3": {
+      "original": [
+        "A"
+      ],
+      "cleanup": [
+        "A"
+      ],
+      "weakened": [
+        "A"
+      ]
+    },
+    "M4": {
+      "original": [
+        "B"
+      ],
+      "cleanup": [
+        "B"
+      ],
+      "weakened": []
+    }
+  },
+  "verdict": "MANUAL_CANDIDATE_ACCEPT_FUNCTIONALLY",
+  "merge": "NOT_PERMITTED",
+  "coverageScope": "One controlled filesystem fixture, not arbitrary repositories. No Omega or Tirion invocation in this experiment.",
+  "totalTrials": 76,
+  "childObservations": 100,
+  "reproduction": [
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 38984,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 38628,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 41724,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 27960,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 2576,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 31992,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 42912,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 39432,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 29332,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 42400,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 33912,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 42180,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 3352,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 40112,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 42600,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 37696,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 31560,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 38908,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 41344,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 31260,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 41900,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 7528,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": "Mw==",
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 7664,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 37516,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": "Mw==",
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 32616,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 14344,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": "Mw==",
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 37844,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 17648,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": "Mw==",
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 35196,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 12648,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": "Mw==",
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 39988,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 28024,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": "Mw==",
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 30696,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 4180,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": "Mw==",
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 4400,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 18104,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": "Mw==",
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 39908,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 41372,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": "Mw==",
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 19900,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 26080,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": "Mw==",
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 43000,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 13260,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 38092,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 29988,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 41448,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 35420,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 30020,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 31304,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 33524,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 27148,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 32648,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 15608,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 40648,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 17804,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 35664,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 39212,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 8236,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 23224,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 1484,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 15424,
+          "strategy": "original",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    }
+  ],
+  "healthy": [
+    {
+      "strategy": "cleanup",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 29976,
+          "strategy": "cleanup",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 34096,
+          "strategy": "cleanup",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 35440,
+          "strategy": "cleanup",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 27376,
+          "strategy": "cleanup",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 20092,
+          "strategy": "cleanup",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 38440,
+          "strategy": "cleanup",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 36928,
+          "strategy": "weakened",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "healthy",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 37868,
+          "strategy": "weakened",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "healthy",
+      "order": "AB",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 39336,
+          "strategy": "weakened",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 35456,
+          "strategy": "weakened",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "healthy",
+      "order": "BA",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 27888,
+          "strategy": "weakened",
+          "variant": "healthy",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        },
+        {
+          "pid": 34144,
+          "strategy": "weakened",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    }
+  ],
+  "restoration": [
+    {
+      "strategy": "cleanup",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 37456,
+          "strategy": "cleanup",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "healthy",
+      "order": "A",
+      "initial": "Nwo=",
+      "mode": "normal",
+      "finalState": "Nwo=",
+      "observations": [
+        {
+          "pid": 33096,
+          "strategy": "cleanup",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "normal",
+          "before": "Nwo=",
+          "after": "Nwo=",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "healthy",
+      "order": "A",
+      "initial": null,
+      "mode": "throw",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 33272,
+          "strategy": "cleanup",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "throw",
+          "before": null,
+          "after": null,
+          "observed": null,
+          "outcome": "INJECTED",
+          "assertion": null,
+          "exitCode": 2
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "healthy",
+      "order": "A",
+      "initial": "Nwo=",
+      "mode": "throw",
+      "finalState": "Nwo=",
+      "observations": [
+        {
+          "pid": 33724,
+          "strategy": "cleanup",
+          "variant": "healthy",
+          "testName": "A",
+          "mode": "throw",
+          "before": "Nwo=",
+          "after": "Nwo=",
+          "observed": null,
+          "outcome": "INJECTED",
+          "assertion": null,
+          "exitCode": 2
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "strategy": "original",
+      "variant": "M1",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 33592,
+          "strategy": "original",
+          "variant": "M1",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "M1",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 41672,
+          "strategy": "original",
+          "variant": "M1",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "M1",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 36572,
+          "strategy": "cleanup",
+          "variant": "M1",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "M1",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 13108,
+          "strategy": "cleanup",
+          "variant": "M1",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 3
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "M1",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 11924,
+          "strategy": "weakened",
+          "variant": "M1",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "M1",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 41056,
+          "strategy": "weakened",
+          "variant": "M1",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "M2",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 34168,
+          "strategy": "original",
+          "variant": "M2",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "M2",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 42916,
+          "strategy": "original",
+          "variant": "M2",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 1,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 1
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "M2",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 38164,
+          "strategy": "cleanup",
+          "variant": "M2",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "M2",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 36968,
+          "strategy": "cleanup",
+          "variant": "M2",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 1,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 1
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "M2",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 23288,
+          "strategy": "weakened",
+          "variant": "M2",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "M2",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 31784,
+          "strategy": "weakened",
+          "variant": "M2",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 1,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "==",
+            "expected": true,
+            "actual": false
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "M3",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 3312,
+          "strategy": "original",
+          "variant": "M3",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 2,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 3,
+            "actual": 2
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "M3",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 33032,
+          "strategy": "original",
+          "variant": "M3",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "M3",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 29780,
+          "strategy": "cleanup",
+          "variant": "M3",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 3,
+            "actual": 2
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "M3",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 39712,
+          "strategy": "cleanup",
+          "variant": "M3",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "M3",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 33312,
+          "strategy": "weakened",
+          "variant": "M3",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 3,
+            "actual": 2
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "M3",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 31308,
+          "strategy": "weakened",
+          "variant": "M3",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 2,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "M4",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": "Mw==",
+      "observations": [
+        {
+          "pid": 31036,
+          "strategy": "original",
+          "variant": "M4",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": "Mw==",
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "original",
+      "variant": "M4",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 14576,
+          "strategy": "original",
+          "variant": "M4",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 4,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 4
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "M4",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 40696,
+          "strategy": "cleanup",
+          "variant": "M4",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "cleanup",
+      "variant": "M4",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 40248,
+          "strategy": "cleanup",
+          "variant": "M4",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 4,
+          "outcome": "ASSERTION",
+          "assertion": {
+            "code": "ERR_ASSERTION",
+            "operator": "strictEqual",
+            "expected": 2,
+            "actual": 4
+          },
+          "exitCode": 1
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "M4",
+      "order": "A",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 41516,
+          "strategy": "weakened",
+          "variant": "M4",
+          "testName": "A",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 3,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "strategy": "weakened",
+      "variant": "M4",
+      "order": "B",
+      "initial": null,
+      "mode": "normal",
+      "finalState": null,
+      "observations": [
+        {
+          "pid": 20128,
+          "strategy": "weakened",
+          "variant": "M4",
+          "testName": "B",
+          "mode": "normal",
+          "before": null,
+          "after": null,
+          "observed": 4,
+          "outcome": "RETURNED",
+          "assertion": null,
+          "exitCode": 0
+        }
+      ]
+    }
+  ]
+}

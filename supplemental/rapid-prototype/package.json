@@ -1,0 +1,1 @@
+{"name":"proofshift-rapid-prototype","private":true,"type":"module","scripts":{"test":"node --test stage-review.test.mjs","stage":"node stage-review.mjs"}}
