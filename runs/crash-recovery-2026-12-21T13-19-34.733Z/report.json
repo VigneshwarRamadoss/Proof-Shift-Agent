@@ -1,0 +1,53 @@
+{
+  "startedAt": "2026-12-21T13:19:34.733Z",
+  "omega": "1.5.0",
+  "node": "v24.24.0",
+  "mode": "offline tools only",
+  "events": [
+    {
+      "at": "2026-12-21T13:19:34.743Z",
+      "event": "spawn",
+      "mode": "start",
+      "pid": 19184
+    },
+    {
+      "at": "2026-12-21T13:19:38.726Z",
+      "event": "entered",
+      "mode": "start",
+      "stage": "add",
+      "value": 20
+    },
+    {
+      "at": "2026-12-21T13:19:38.727Z",
+      "event": "entered",
+      "mode": "start",
+      "stage": "double",
+      "value": 21
+    },
+    {
+      "at": "2026-12-21T13:19:38.731Z",
+      "event": "before kill",
+      "phase": "after_superstep",
+      "completedNodeIds": [
+        "input"
+      ],
+      "nextNodeIds": [
+        "add"
+      ],
+      "sha256": "3cf410bfd695da2060f2915597708354b7c4b4a0d6cef0a44d9b05011da8daf2"
+    },
+    {
+      "at": "2026-12-21T13:19:38.778Z",
+      "event": "closed",
+      "mode": "start",
+      "code": null,
+      "signal": "SIGKILL"
+    }
+  ],
+  "executions": {
+    "add": 1,
+    "double": 1
+  },
+  "passed": false,
+  "endedAt": "2026-12-21T13:19:38.778Z"
+}

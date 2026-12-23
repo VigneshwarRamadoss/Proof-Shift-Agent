@@ -1,0 +1,3 @@
+/runs/endurance-manifest.json -text
+/runs/night-local-*.jsonl -text
+/runs/local-repair-*.json -text

@@ -1,0 +1,98 @@
+{
+  "startedAt": "2026-12-21T13:20:01.692Z",
+  "omega": "1.5.0",
+  "node": "v24.24.0",
+  "mode": "offline tools only",
+  "events": [
+    {
+      "at": "2026-12-21T13:20:01.708Z",
+      "event": "spawn",
+      "mode": "start",
+      "pid": 24684
+    },
+    {
+      "at": "2026-12-21T13:20:05.763Z",
+      "event": "entered",
+      "mode": "start",
+      "stage": "add",
+      "value": 20
+    },
+    {
+      "at": "2026-12-21T13:20:05.766Z",
+      "event": "entered",
+      "mode": "start",
+      "stage": "double",
+      "value": 21
+    },
+    {
+      "at": "2026-12-21T13:20:05.779Z",
+      "event": "before kill",
+      "phase": "after_superstep",
+      "completedNodeIds": [
+        "input",
+        "add"
+      ],
+      "nextNodeIds": [
+        "double"
+      ],
+      "sha256": "41615db1c09e9dfdafba6ff541615b9c488d0410210ce55ce8d70d275d4b885c"
+    },
+    {
+      "at": "2026-12-21T13:20:05.780Z",
+      "event": "kill requested",
+      "pid": 24684,
+      "signal": "SIGKILL"
+    },
+    {
+      "at": "2026-12-21T13:20:05.819Z",
+      "event": "closed",
+      "mode": "start",
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    {
+      "at": "2026-12-21T13:20:05.819Z",
+      "event": "after exit",
+      "phase": "after_superstep",
+      "completedNodeIds": [
+        "input",
+        "add"
+      ],
+      "nextNodeIds": [
+        "double"
+      ],
+      "sha256": "41615db1c09e9dfdafba6ff541615b9c488d0410210ce55ce8d70d275d4b885c"
+    },
+    {
+      "at": "2026-12-21T13:20:05.826Z",
+      "event": "spawn",
+      "mode": "resume",
+      "pid": 18332
+    },
+    {
+      "at": "2026-12-21T13:20:10.009Z",
+      "event": "entered",
+      "mode": "resume",
+      "stage": "double",
+      "value": 21
+    },
+    {
+      "at": "2026-12-21T13:20:10.012Z",
+      "event": "result",
+      "status": "succeeded"
+    },
+    {
+      "at": "2026-12-21T13:20:10.083Z",
+      "event": "closed",
+      "mode": "resume",
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "executions": {
+    "add": 1,
+    "double": 2
+  },
+  "passed": false,
+  "endedAt": "2026-12-21T13:20:10.084Z"
+}
