@@ -29,6 +29,12 @@ test('accept equivalent reversed branch but reject an incorrectly reversed condi
   assert.equal(typeof diagnostic.rawSha256, 'string');
   assert.ok(!JSON.stringify(diagnostic).includes('process.exit'));
 });
+test('deterministic wrapper extraction rejects malformed or oversized fences and trailing code', () => {
+  assert.equal(validateCandidate('```python\n' + body + '\n```'), null);
+  assert.equal(validateCandidate('```js\n' + body), null);
+  assert.equal(validateCandidate('```js\n' + body + '\n```\nprocess.exit(0);'), null);
+  assert.equal(validateCandidate(' '.repeat(2001) + body), null);
+});
 test('reject weakened assertion, unrelated filesystem target, missed restoration, unhandled exception, and arbitrary suffix', () => {
   for (const bad of [body.replace('checkOverride()', 'assert.ok(true)'), body.replace('unlinkSync(config)', 'unlinkSync(other)'),
     body.replace('writeFileSync(config, previous)', 'writeFileSync(config, 3)'), body.replace("'ENOENT'", "'EACCES'"),

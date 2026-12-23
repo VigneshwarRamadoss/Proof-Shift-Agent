@@ -2,7 +2,9 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 export const hash = text => createHash('sha256').update(text).digest('hex');
-const source = readFileSync(new URL('./scenario-child.mjs', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+// Historical fixture kept as immutable evidence, not the actively maintained manual comparator.
+const source = readFileSync(new URL('../../input/fs-002-scenario-v1.txt', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+if (hash(source) !== '658677e5f55698fc07c22cf651bbfc621f8b69afdbd13fce709dd8ec25d6bea6') throw Error('Historical fixture changed');
 const marker = 'function cleanup() {\n';
 const start = source.indexOf(marker) + marker.length;
 const end = source.indexOf('\n}\ntry {', start);
@@ -11,8 +13,19 @@ if (start < marker.length || end < start) throw Error('Fixture layout changed');
 // Only the approved cleanup grammar is allowed; arbitrary model code never reaches a process.
 function tokenize(raw) {
   if (typeof raw !== 'string' || raw.length > 2000 || /[^\x20-\x7e\t\r\n]/.test(raw)) return null;
-  const body = raw.trim().replace(/^```(?:js|javascript)?\s*\n([\s\S]*?)\n```$/i, '$1')
-    .replace(/^function\s+cleanup\s*\(\s*\)\s*\{([\s\S]*)\}\s*$/, '$1').trim();
+  let body = raw.trim();
+  if (body.startsWith('```')) {
+    const newline = body.indexOf('\n');
+    if (newline < 0 || !body.endsWith('\n```')) return null;
+    if (!['', 'js', 'javascript'].includes(body.slice(3, newline).trim().toLowerCase())) return null;
+    body = body.slice(newline + 1, -4).trim();
+  }
+  if (body.startsWith('function')) {
+    const open = body.indexOf('{');
+    if (open < 0 || !body.endsWith('}')) return null;
+    if (!/^function\s+cleanup\s*\(\s*\)$/.test(body.slice(0, open).trim())) return null;
+    body = body.slice(open + 1, -1).trim();
+  }
   const pieces = body.match(/\s+|[A-Za-z_$][\w$]*|'[^'\r\n]*'|"[^"\r\n]*"|===|!==|[{}();.,=]/g);
   if (!pieces || pieces.join('') !== body) return null;
   return pieces.filter(x => !/^\s+$/.test(x)).map(x => x === '"ENOENT"' ? "'ENOENT'" : x);

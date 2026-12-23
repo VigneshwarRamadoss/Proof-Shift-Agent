@@ -1,3 +1,8 @@
 /runs/endurance-manifest.json -text
 /runs/night-local-*.jsonl -text
 /runs/local-repair-*.json -text
+
+/supplemental/rapid-prototype/fs-002-output/*.json -text
+/supplemental/rapid-prototype/input/*.json -text
+/supplemental/rapid-prototype/input/fs-002-scenario-v1.txt -text
+/supplemental/rapid-prototype/sonar-review-evidence.json -text

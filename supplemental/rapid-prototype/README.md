@@ -24,7 +24,7 @@ From the repo root, using Node 24.24.0 (the supplement references the original p
 
 ```powershell
 cd supplemental/rapid-prototype
-node --test stage-review.test.mjs sonar-feedback.test.mjs experiments/fs-002/candidate.test.mjs
+node --test stage-review.test.mjs sonar-feedback.test.mjs experiments/fs-002/candidate.test.mjs experiments/fs-002/cleanup.test.mjs
 node stage-review.mjs
 node sonar-feedback.mjs --replay
 node experiments/fs-002/replay-live.mjs
@@ -57,3 +57,9 @@ For a new FS-002 live experiment, install the root dependencies, have Ollama run
 - [Exact candidate scan record](sonar-review-evidence.json)
 
 FS-002's candidate-level SonarQube gate is not evaluated. The ENV-001 review-only PR is intentionally unmerged: replacing the original failing fixture would invalidate the pinned reproduction. Neither a static analysis pass nor functional acceptance authorizes merge. No unreviewed raw model output, private checkpoints or credentials are included.
+
+## Reliability follow-up
+
+All 33 offline tests passed, including deterministic proposal parsing and cleanup error preservation. Both historical accepted candidates were independently replayed with unchanged candidate SHA-256.
+
+The historical fixture is archived separately for reproducibility. The active manual comparator preserves simultaneous test and cleanup failures. No additional live model runs or candidate-level SonarQube approval are claimed.

@@ -8,7 +8,7 @@
 
 - ENV-001: the exact verified candidate received a passing SonarQube quality gate on [review-only draft PR #2](https://github.com/VigneshwarRamadoss/Proof-Shift-Agent/pull/2). A read-only prototype verifies the candidate bytes, commit, trusted app and PR identity before returning `READY_FOR_HUMAN_REVIEW`.
 - FS-002: a separate controlled fixture reproduces file-state contamination across distinct child processes. The revised bounded live configuration completed three planned trials: two functionally accepted, one rejected. Both accepted normalized candidates have the same SHA-256 and retained all four original defect detections. Earlier development failures are retained separately.
-- The supplement includes 29 passing offline tests and independent replay of both accepted live FS-002 candidates. FS-002 candidate-level SonarQube analysis is not evaluated; the six-hour result applies only to ENV-001.
+- The supplement includes 33 passing offline tests and independent replay of both accepted live FS-002 candidates. FS-002 candidate-level SonarQube analysis is not evaluated; the six-hour result applies only to ENV-001.
 
 No automatic merge is authorized. These are two controlled fixtures, not arbitrary-repository support.
 

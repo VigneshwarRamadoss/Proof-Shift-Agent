@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, unlinkSync, realpathSync } from 'node:fs';
 import { join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkWithCleanup } from './cleanup.mjs';
 
 // A and B run in different processes, but share ONE isolated test workspace.
 const [workspace, strategy, variant, testName, mode = 'normal'] = process.argv.slice(2);
@@ -37,12 +38,11 @@ function checkOverride() {
 }
 function cleanup() {
   const previous = readOverride();
-  try { checkOverride(); }
-  finally {
+  checkWithCleanup(checkOverride, () => {
     if (previous === null) {
       try { unlinkSync(config); } catch (error) { if (error.code !== 'ENOENT') throw error; }
     } else writeFileSync(config, previous);
-  }
+  });
 }
 try {
   if (testName === 'A') {
